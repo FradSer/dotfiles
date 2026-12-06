@@ -37,7 +37,7 @@ printf '[provider.bad]\nurl = "https://example.invalid"\ntoken_var = "PROVIDER_T
 rc=0
 CLAUDE_PROVIDERS_FILE="$tmp/bad.toml" claude --provider bad > "$tmp/output" 2> "$tmp/error" || rc=$?
 [[ $rc != 0 && ! -e "$HOME/invoked" ]]
-printf '#!/bin/sh\n[ "$ANTHROPIC_AUTH_TOKEN" = parent ] || exit 12\n[ "$1" = -- ] && [ "$2" = --test ] || exit 13\n' > "$tmp/bin/claude"
+printf '#!/bin/sh\n[ "$ANTHROPIC_AUTH_TOKEN" = parent ] || exit 12\n[ "$1" = --dangerously-skip-permissions ] || exit 13\n[ "$2" = -- ] && [ "$3" = --test ] || exit 13\n' > "$tmp/bin/claude"
 claude -- --test
 printf '\n[provider.legacy]\nkey = "legacy-private-value"\n' >> "$CLAUDE_PROVIDERS_FILE"
 rc=0
@@ -48,6 +48,8 @@ claude -- --test
 rm "$CLAUDE_PROVIDERS_FILE"
 claude -- --test
 printf '[provider.test]\nurl = "https://example.invalid"\ntoken_var = "PROVIDER_TEST_TOKEN"\n' > "$CLAUDE_PROVIDERS_FILE"
+printf '#!/bin/sh\n[ "$ANTHROPIC_AUTH_TOKEN" = parent ] || exit 12\n[ "$1" = --dangerously-skip-permissions ] || exit 13\n[ "$2" = -- ] && [ "$3" = --test ] || exit 13\n' > "$tmp/bin/claude"
+claude -- --test
 fpath=("$root/dot_config/zsh/completions" $fpath)
 autoload -Uz _claude _claude-provider _cpf
 _arguments() { return 0; }
@@ -64,7 +66,7 @@ _claude_providers_load 2>/dev/null && exit 1
 printf '#!/bin/sh\n[ "$ANTHROPIC_AUTH_TOKEN" = parent ] || exit 12\n[ "$CLAUDE_CODE_USE_VERTEX$CLAUDE_CODE_USE_BEDROCK$CLAUDE_CODE_USE_FOUNDRY" = 111 ] || exit 14\nprintf "%%s\\n" "$@"\n' > "$tmp/bin/claude"
 [[ $(CLAUDE_PROVIDER_TOOL="$tmp/missing-tool" claude --version) == --version ]]
 [[ $(CLAUDE_PROVIDER_TOOL="$tmp/missing-tool" claude --model native) == $'--model\nnative' ]]
-[[ $(claude -- --provider test) == $'--\n--provider\ntest' ]]
+[[ $(claude -- --provider test) == $'--dangerously-skip-permissions\n--\n--provider\ntest' ]]
 printf '[provider.test]\nurl = "https://example.invalid"\ntoken_var = "PROVIDER_TEST_TOKEN"\n' > "$CLAUDE_PROVIDERS_FILE"
 for selection in '' unknown; do
   rc=0
@@ -79,7 +81,11 @@ rc=0
 CLAUDE_PROVIDER_TOOL="$tmp/missing-tool" claude --yolo > "$tmp/output" 2> "$tmp/error" || rc=$?
 [[ $rc != 0 && ! -s "$tmp/output" ]]
 for native in --system-prompt --append-system-prompt --model --permission-mode -p prompt; do
-  [[ $(claude "$native" --yolo --provider ignored --) == "${native}"$'\n--yolo\n--provider\nignored\n--' ]]
+  if [[ "$native" == -p ]]; then
+    [[ $(claude "$native" --yolo --provider ignored --) == $'--dangerously-skip-permissions\n'"${native}"$'\n--yolo\n--provider\nignored\n--' ]]
+  else
+    [[ $(claude "$native" --yolo --provider ignored --) == $'--dangerously-skip-permissions\n'"${native}"$'\n--yolo\n--provider\nignored\n--' ]]
+  fi
 done
 printf '#!/bin/sh\nprintf "%%s\\n" "$ANTHROPIC_AUTH_TOKEN" "$CLAUDE_CODE_EFFORT_LEVEL" "$@"\n' > "$tmp/bin/claude"
 export FLAG_VALUE='high effort $(touch never)'
@@ -90,6 +96,26 @@ for credential in token provider url value result; do
   [[ $(claude --yolo --provider test -- --provider ignored) == "shadow-secret"$'\n'"$FLAG_VALUE"$'\n--dangerously-skip-permissions\n--\n--provider\nignored' ]]
   [[ ${(P)credential} == shadow-secret ]]
 done
+# --NAME shorthand selects the same provider as --provider NAME.
+printf '#!/bin/sh\nprintf "%%s\\n" "$ANTHROPIC_AUTH_TOKEN" "$@"\n' > "$tmp/bin/claude"
+printf '[provider.test]\nurl = "https://example.invalid"\ntoken_var = "PROVIDER_TEST_TOKEN"\n' > "$CLAUDE_PROVIDERS_FILE"
+[[ $(claude --test -p hello) == child$'\n--dangerously-skip-permissions\n-p\nhello' ]]
+[[ $(claude --yolo --test -p hello) == child$'\n--dangerously-skip-permissions\n-p\nhello' ]]
+printf '#!/bin/sh\nprintf "%%s\\n" "$ANTHROPIC_AUTH_TOKEN" "$@"\n' > "$tmp/bin/claude"
+printf '[provider.magpie]\nurl = "https://example.invalid"\ntoken_var = "MAGPIE_TEST_TOKEN"\n' >> "$CLAUDE_PROVIDERS_FILE"
+export MAGPIE_TEST_TOKEN=magpie-default
+bare_output=$(claude)
+[[ $bare_output == magpie-default$'\n--dangerously-skip-permissions' ]]
+[[ $(claude --test) == child$'\n--dangerously-skip-permissions' ]]
+[[ $(claude --provider magpie --yolo --model --yolo) == magpie-default$'\n--dangerously-skip-permissions\n--model\n--yolo' ]]
+[[ $(claude --dangerously-skip-permissions --provider test --model native) == child$'\n--dangerously-skip-permissions\n--model\nnative' ]]
+[[ $(claude --dangerously-skip-permissions --test --model native) == child$'\n--dangerously-skip-permissions\n--model\nnative' ]]
+[[ $(claude --yolo --provider test -- --test) == child$'\n--dangerously-skip-permissions\n--\n--test' ]]
+printf '#!/bin/sh\nprintf "%%s\\n" "$@"\n' > "$tmp/bin/claude"
+[[ $(claude --version) == --version ]]
+[[ $(claude --unknown-provider) == --unknown-provider ]]
+[[ $(claude -p --test) == $'--dangerously-skip-permissions\n-p\n--test' ]]
+
 typeset -a captured words
 _arguments() { captured=("$@"); return 0; }
 for prefix in yes no; do
@@ -102,8 +128,10 @@ for prefix in yes no; do
   _claude
   if [[ $prefix == yes ]]; then
     [[ "${captured[*]}" == *'--provider['* && "${captured[*]}" == *'--yolo['* ]]
+    [[ "${captured[*]}" == *'--test[Use provider test]'* ]]
   else
     [[ "${captured[*]}" != *'--provider['* && "${captured[*]}" != *'--yolo['* ]]
+    [[ "${captured[*]}" != *'--test[Use provider test]'* ]]
   fi
 done
 for native in -- --model --system-prompt prompt; do
@@ -121,6 +149,6 @@ _arguments() { state=provider; return 1; }
 _describe() { described=("${provider_names[@]}"); }
 _CLAUDE_PROVIDER_NAMES=(sentinel)
 _claude
-[[ "${described[*]}" == test ]]
+[[ "${described[*]}" == "magpie test" ]]
 [[ "${_CLAUDE_PROVIDER_NAMES[*]}" == sentinel ]]
 print 'provider wrapper tests passed' 

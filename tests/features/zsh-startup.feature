@@ -15,7 +15,8 @@ Feature: Predictable interactive shell startup
 
   Scenario: Repository-only support files stay out of the home directory
     When chezmoi applies the repository
-    Then tests and project memory are excluded
+    Then tests, project memory, repository-only agent rules, and generated Python bytecode are excluded
+    And managed agent rules for Codex and pi still deploy
 
   Scenario: All interactive modules load in a clean home
     Given the complete managed rc.d tree and no optional tools
@@ -43,6 +44,13 @@ Feature: Predictable interactive shell startup
     Given a local override and optional environment setup
     When the interactive configuration loads
     Then the local override runs last
+
+  Scenario: Non-interactive shells find the everyday tool paths
+    Given a shell that is neither login nor interactive
+    When the universal environment loads
+    Then the user-local bin directory is on PATH exactly once
+    And Homebrew is on PATH exactly once when it is installed
+    And loading it twice adds no duplicates
 
   Scenario: Interactive editor is consistent with the universal default
     When universal and interactive settings load

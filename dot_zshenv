@@ -1,6 +1,13 @@
 # Shell Environment (ALL shells: interactive, non-interactive, login, scripts)
-# Keep minimal — only truly universal variables. No PATH, no output.
+# Keep minimal — universal variables and the PATH entries every shell needs. No output.
 
 export EDITOR="${EDITOR:-cot}"
-export LANG="en_US.UTF-8"
+export LANG="${LANG:-en_US.UTF-8}"
 export COLORTERM="truecolor"
+
+# PATH: non-interactive shells (ssh host cmd, launchd, editor tasks) read only
+# this file, so the directories everyday tools live in are added here. Login
+# shells get the full PATH from .zprofile, which prepends them again.
+typeset -U path
+[[ -d /opt/homebrew/bin ]] && path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
+[[ -d $HOME/.local/bin ]] && path=($HOME/.local/bin $path)

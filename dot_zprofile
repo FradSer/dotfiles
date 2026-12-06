@@ -2,8 +2,18 @@
 # Sourced once for login shells. Universal vars belong in .zshenv.
 
 typeset -U path
+# Re-dedupe after system path_helper: `typeset -U` only enforces uniqueness on
+# array assignments, and path_helper's scalar `export PATH=` bypasses it.
+path=($path)
 
 # 1. Homebrew
+# Behaviour flags must be set before `brew shellenv` runs.
+# Auto-update once a week instead of on every install/upgrade, which is what
+# brew's own man page prefers; set HOMEBREW_NO_AUTO_UPDATE=1 to disable it.
+export HOMEBREW_AUTO_UPDATE_SECS=604800
+export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_NO_ENV_HINTS=1
+export HOMEBREW_NO_INSTALL_CLEANUP=1
 if [[ -x "/opt/homebrew/bin/brew" ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 elif [[ -x "/usr/local/bin/brew" ]]; then
@@ -39,3 +49,15 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # 9. antigravity
 [[ -d "$HOME/.antigravity/antigravity/bin" ]] && export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+
+# 10. mise (Node.js, shims mode)
+# mise's documented zprofile form. Shims resolve node per-cwd from each
+# project's mise.toml (native config; .nvmrc/.node-version intentionally not
+# read) with no per-shell state, so agent/snapshot shells inherit a node.
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh --shims)"
+fi
+
+# Dedupe again: nested login shells inherit an already-populated PATH, and every
+# scalar `export PATH=` above (and in .zshrc.local) bypasses `typeset -U`.
+path=($path)

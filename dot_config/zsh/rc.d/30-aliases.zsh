@@ -3,6 +3,7 @@
 # ==========================================
 
 # --- 1. System & Productivity ---
+unalias reload esecret 2>/dev/null || true
 reload() {
   if [[ -o login ]]; then
     exec zsh -l
@@ -28,17 +29,45 @@ alias dev='cd "$HOME/Developer"'
 alias doc='cd "$HOME/Documents"'
 
 if type bat &>/dev/null; then
-  alias cat="bat"
+  # bat only when the output is a terminal: piped or captured calls get the
+  # real cat, which also accepts the options bat rejects (cat -v, cat -A, ...).
+  cat() {
+    if [[ -t 1 ]]; then
+      command bat "$@"
+    else
+      command /bin/cat "$@"
+    fi
+  }
 fi
 
 # --- 2. File System (Enhanced ls) ---
 # Use eza (modern ls replacement) if available, otherwise fallback to ls
 if type eza &>/dev/null; then
-  alias ls="eza --icons --git --group-directories-first"
-  alias ll="eza -l --icons --git -a --group-directories-first"
-  alias l="eza -l --icons --git --group-directories-first"
-  alias la="eza -la --icons --git --group-directories-first"
-  alias tree="eza --tree --icons"
+  # eza >= 0.23 reads piped stdin as a file list, so without a path it prints
+  # nothing in scripts and agent shells. A terminal needs no help; otherwise
+  # "." is added when the arguments hold no path (options that take a value
+  # are listed so their values are not mistaken for one).
+  _eza() {
+    [[ -t 0 ]] && { command eza "$@"; return }
+    local -a args=("$@")
+    local -a valued=(-L --level -w --width -I --ignore-glob -s --sort -t --time --time-style --color-scale-mode --color-scale --color --icons --hyperlink -F --classify --absolute)
+    local i
+    for (( i = 1; i <= $#args; i++ )); do
+      if (( ${valued[(I)$args[i]]} )); then
+        (( i++ ))
+      elif [[ $args[i] != -* ]]; then
+        command eza "$@"
+        return
+      fi
+    done
+    command eza "$@" .
+  }
+  ls()   { _eza --icons --git --group-directories-first "$@" }
+  ll()   { _eza -l --icons --git -a --group-directories-first "$@" }
+  l()    { _eza -l --icons --git --group-directories-first "$@" }
+  la()   { _eza -la --icons --git --group-directories-first "$@" }
+  # `--icons` takes an optional value, so it must not sit right before a path.
+  tree() { _eza --tree --icons=auto "$@" }
 else
   alias ll="ls -lah"
   alias la="ls -A"

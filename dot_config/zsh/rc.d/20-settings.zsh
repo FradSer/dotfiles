@@ -3,7 +3,7 @@ export GITHUB_USERNAME="FradSer"
 
 # History Configuration
 HISTFILE=$HOME/.zsh_history
-HISTSIZE=50000
+HISTSIZE=100000  # Larger than SAVEHIST so HIST_EXPIRE_DUPS_FIRST has room to work
 SAVEHIST=50000
 
 setopt HIST_IGNORE_ALL_DUPS
@@ -11,14 +11,20 @@ setopt HIST_FIND_NO_DUPS
 setopt HIST_EXPIRE_DUPS_FIRST
 setopt HIST_SAVE_NO_DUPS
 setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
 setopt HIST_VERIFY
-setopt SHARE_HISTORY
-setopt EXTENDED_HISTORY  # Record timestamps
-setopt AUTO_CD           # Enable auto cd (e.g., ../xxx -> cd ../xxx)
+setopt SHARE_HISTORY  # Implies timestamped history file; no EXTENDED_HISTORY needed
+setopt AUTO_CD        # Enable auto cd (e.g., ../xxx -> cd ../xxx)
+setopt NO_BEEP        # No terminal bell on errors or ambiguous completion
+setopt INTERACTIVE_COMMENTS  # Allow # comments on the interactive command line
+setopt CD_SILENT      # Do not echo the directory after cd via CDPATH, - or the stack
 
 # --- 1. CDPATH (Search paths for 'cd' or 'autocd') ---
 # This allows you to jump to these folders from anywhere without typing the full path
-export CDPATH=".:$HOME:$HOME/Developer:$HOME/Downloads:$HOME/Documents"
+# Not exported: child shells and scripts should not inherit the search path.
+# `typeset +x` also clears the flag when it was inherited from an older shell.
+typeset +x CDPATH
+CDPATH=".:$HOME:$HOME/Developer:$HOME/Downloads:$HOME/Documents"
 
 # --- Modern Tools Theme Settings ---
 
@@ -28,16 +34,19 @@ export BAT_THEME="base16"
 
 # 2. LS_COLORS (For eza and fzf-tab)
 # Cache dircolors output. Cache is regenerated when missing or when
-# $HOME/.dircolors is newer than the cache.
+# $HOME/.dircolors is newer than the cache. Homebrew's coreutils is kept
+# unlinked (g-prefixed), so fall back to its gnubin path when the plain
+# `dircolors` name is not on PATH.
 () {
   local cache="$HOME/.config/zsh/.dircolors.cache"
   local src="$HOME/.dircolors"
-  if command -v dircolors >/dev/null; then
+  local dircolors_bin="$(command -v dircolors 2>/dev/null || print -r -- /opt/homebrew/opt/coreutils/libexec/gnubin/dircolors)"
+  if [[ -x "$dircolors_bin" ]]; then
     if [[ ! -f "$cache" ]] || { [[ -f "$src" ]] && [[ "$src" -nt "$cache" ]] }; then
       if [[ -f "$src" ]]; then
-        dircolors -b "$src" > "$cache"
+        "$dircolors_bin" -b "$src" > "$cache"
       else
-        dircolors -b > "$cache"
+        "$dircolors_bin" -b > "$cache"
       fi
     fi
     source "$cache"

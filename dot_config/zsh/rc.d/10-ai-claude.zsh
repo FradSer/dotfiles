@@ -26,11 +26,62 @@ _claude_providers_load() {
 
 _claude_provider_get() { print -r -- "${_CLAUDE_PROVIDERS[${1}::${2}]-}" }
 
+# Resolve --NAME shorthand against the provider file. claude() runs in a
+# subshell, so reloading the cache here cannot mutate the caller's globals.
+_claude_provider_is_name() {
+  local name="${1#--}"
+  [[ "$name" != provider && "$name" != yolo ]] || return 1
+  [[ -f "$CLAUDE_PROVIDER_TOOL" ]] || return 1
+  [[ "$name" =~ ^[A-Za-z0-9_-]+$ ]] || return 1
+  _claude_providers_load 2>/dev/null || return 1
+  (( ${_CLAUDE_PROVIDER_NAMES[(Ie)$name]} ))
+}
+
 claude() (
   trap '[[ ! -t 1 ]] || printf "\e[>0u"' EXIT
   case "${1-}" in
-    --provider|--yolo) command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@" ;;
-    *) command claude "$@" ;;
+    --dangerously-skip-permissions)
+      if [[ "${2-}" == --?* ]] && _claude_provider_is_name "$2"; then
+        local name="${2#--}"
+        shift 2
+        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" \
+          --provider "$name" "$@"
+      else
+        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
+      fi
+      ;;
+    --yolo)
+      if [[ "${2-}" == --?* ]] && _claude_provider_is_name "$2"; then
+        local name="${2#--}"
+        shift 2
+        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" \
+          --provider "$name" "$@"
+      else
+        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
+      fi
+      ;;
+    --provider) command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@" ;;
+    --?*)
+      if [[ -f "$CLAUDE_PROVIDER_TOOL" ]]; then
+        local name="${1#--}"
+        if _claude_provider_is_name "$1"; then
+          shift
+          command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" \
+            --provider "$name" "$@"
+        else
+          command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
+        fi
+      else
+        command claude "$@"
+      fi
+      ;;
+    *)
+      if [[ -f "$CLAUDE_PROVIDER_TOOL" ]]; then
+        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
+      else
+        command claude "$@"
+      fi
+      ;;
   esac
 )
 

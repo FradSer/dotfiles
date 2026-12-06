@@ -1,58 +1,106 @@
-# Claude Provider Configurations
-# Managed by `claude-provider add`
-
 [provider.codesome]
 url = "https://cc.codesome.ai"
 token_var = "CODESOME_TOKEN"
 extra_flags = [
   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
   "CLAUDE_CODE_ATTRIBUTION_HEADER=0",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
 ]
 
 [provider.glm]
 url = "https://open.bigmodel.cn/api/anthropic"
 token_var = "GLM_TOKEN"
-haiku_model = "glm-5.2"
-sonnet_model = "glm-5.2"
-opus_model = "glm-5.2"
-fable_model = "glm-5.2"
-extra_flags = "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1"
+haiku_model = "glm-5.3-flash[1m]"
+sonnet_model = "glm-5.3[1m]"
+opus_model = "glm-5.3[1m]"
+fable_model = "glm-5.3-flash[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
 
 [provider.z]
 url = "https://api.z.ai/api/anthropic"
 token_var = "GLM_TOKEN"
-haiku_model = "glm-5.2"
-sonnet_model = "glm-5.2"
-opus_model = "glm-5.2"
-fable_model = "glm-5.2"
+haiku_model = "glm-5.3-flash[1m]"
+sonnet_model = "glm-5.3[1m]"
+opus_model = "glm-5.3[1m]"
+fable_model = "glm-5.3-flash[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
 
 [provider.anyrouter]
 url = "https://anyrouter.top"
 token_var = "ANYROUTER_TOKEN"
-
-[provider.anyrouter-cn]
-url = "https://pmpjfbhq.cn-nb1.rainapp.top"
-token_var = "ANYROUTER_TOKEN"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
 
 [provider.moonshot]
 url = "https://api.moonshot.cn/anthropic"
 token_var = "MOONSHOT_TOKEN"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.kimi]
+url = "https://api.kimi.com/coding/"
+token_var = "KIMI_TOKEN"
+haiku_model = "kimi-for-coding"
+sonnet_model = "k3[1m]"
+opus_model = "k3[1m]"
+fable_model = "k3[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_EFFORT_LEVEL=high",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.deepseek]
+url = "https://api.deepseek.com/anthropic"
+token_var = "DS_TOKEN"
+haiku_model = "deepseek-v4-flash[1m]"
+sonnet_model = "deepseek-v4-flash[1m]"
+opus_model = "deepseek-v4-pro[1m]"
+fable_model = "deepseek-v4-pro[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
 
 [provider.modelscope]
 url = "https://api-inference.modelscope.cn"
 token_var = "MODELSCOPE_TOKEN"
-haiku_model = "MiniMax/MiniMax-M2.7"
-sonnet_model = "MiniMax/MiniMax-M2.7"
-opus_model = "MiniMax/MiniMax-M2.7"
-fable_model = "MiniMax/MiniMax-M2.7"
+haiku_model = "Qwen/Qwen3.8-Flash-Next[1m]"
+sonnet_model = "deepseek-ai/DeepSeek-V4-Flash-0731[1m]"
+opus_model = "MiniMax/MiniMax-M3[1m]"
+fable_model = "MiniMax/MiniMax-M3[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
 
 [provider.aliyuncs]
 url = "https://dashscope.aliyuncs.com/apps/anthropic"
 token_var = "ALIYUNCS_TOKEN"
-haiku_model = "qwen3.6-flash"
-sonnet_model = "qwen3.7-plus"
-opus_model = "qwen3.7-max"
-fable_model = "qwen3.8-max"
+haiku_model = "qwen3.8-flash[1m]"
+sonnet_model = "qwen3.8-plus[1m]"
+opus_model = "qwen3.8-max[1m]"
+fable_model = "qwen3.8-max[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
 
 [provider.zenmux]
 url = "https://zenmux.ai/api/anthropic"
@@ -61,7 +109,10 @@ haiku_model = "z-ai/glm-4.6v-flash"
 sonnet_model = "kuaishou/kat-coder-pro-v1"
 opus_model = "google/gemini-3-pro-preview"
 fable_model = "google/gemini-3-pro-preview"
-extra_flags = "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
 
 [provider.tu-zi]
 url = "https://api.tu-zi.com"
@@ -70,139 +121,23 @@ haiku_model = "claude-haiku-4-5-20251001"
 sonnet_model = "claude-sonnet-5"
 opus_model = "claude-opus-4-8"
 fable_model = "claude-fable-5"
-extra_flags = "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
 
 [provider.openrouter]
 url = "https://openrouter.ai/api"
 token_var = "OPENROUTER_TOKEN"
-haiku_model = "nvidia/nemotron-3-ultra-550b-a55b:free"
-sonnet_model = "nvidia/nemotron-3-ultra-550b-a55b:free"
-opus_model = "nvidia/nemotron-3-ultra-550b-a55b:free"
-fable_model = "nvidia/nemotron-3-ultra-550b-a55b:free"
-
-[provider.cliproxyapi-qwen]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "qwen3.7-flash"
-sonnet_model = "qwen3.7-plus"
-opus_model = "qwen3.8-max"
-fable_model = "qwen3.8-max"
-
-[provider.cliproxyapi-glm]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "glm-5.2"
-sonnet_model = "glm-5.2"
-opus_model = "glm-5.2"
-fable_model = "glm-5.2-fast-preview"
-
-[provider.cliproxyapi-glm-fast]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "glm-5.2-fast-preview"
-sonnet_model = "glm-5.2-fast-preview"
-opus_model = "glm-5.2-fast-preview"
-fable_model = "glm-5.2-fast-preview"
-
-[provider.cliproxyapi-kimi]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "glm-5.2-fast-preview"
-sonnet_model = "kimi/kimi-k3"
-opus_model = "kimi/kimi-k3"
-fable_model = "kimi/kimi-k3"
-
-[provider.cliproxyapi-minimax]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "MiniMax/MiniMax-M2.5"
-sonnet_model = "MiniMax/MiniMax-M2.5"
-opus_model = "MiniMax/MiniMax-M2.5"
-fable_model = "MiniMax/MiniMax-M2.5"
-
-[provider.cliproxyapi-doubao]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "ark/doubao-seed-2-0-code"
-sonnet_model = "ark/doubao-seed-2-0-code"
-opus_model = "ark/doubao-seed-2-0-code"
-fable_model = "ark/doubao-seed-2-0-code"
-
-[provider.cliproxyapi-gemini]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "gemini-3.5-flash-lite"
-sonnet_model = "gemini-3.6-flash"
-opus_model = "gemini-3.6-flash"
-fable_model = "gemini-3.1-pro"
-
-[provider.cliproxyapi-grok]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "grok-4.5"
-sonnet_model = "grok-4.5"
-opus_model = "grok-4.5"
-fable_model = "grok-4.5"
-
-[provider.cliproxyapi-deepseek]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "bailian/deepseek-v4-flash"
-sonnet_model = "bailian/deepseek-v4-flash"
-opus_model = "bailian/deepseek-v4-flash"
-fable_model = "bailian/deepseek-v4-flash"
-extra_flags = "CLAUDE_CODE_EFFORT_LEVEL=max"
-
-[provider.cliproxyapi-deepseek-loli]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "loli/deepseek-v4-flash"
-sonnet_model = "loli/deepseek-v4-flash"
-opus_model = "loli/deepseek-v4-flash"
-fable_model = "loli/deepseek-v4-flash"
-extra_flags = "CLAUDE_CODE_EFFORT_LEVEL=max"
-
-[provider.cliproxyapi-deepseek-ark]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "ark/deepseek-v4-flash"
-sonnet_model = "ark/deepseek-v4-flash"
-opus_model = "ark/deepseek-v4-flash"
-fable_model = "ark/deepseek-v4-flash"
-extra_flags = "CLAUDE_CODE_EFFORT_LEVEL=max"
-
-[provider.cliproxyapi-deepseek-opencode]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "opencode/deepseek-v4-flash"
-sonnet_model = "opencode/deepseek-v4-flash"
-opus_model = "opencode/deepseek-v4-flash"
-fable_model = "opencode/deepseek-v4-pro"
-extra_flags = "CLAUDE_CODE_EFFORT_LEVEL=max"
-
-[provider.cliproxyapi-gpt]
-url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
-token_var = "CLIPROXYAPI_TOKEN"
-haiku_model = "gpt-5.6-luna"
-sonnet_model = "gpt-5.6-terra"
-opus_model = "gpt-5.6-sol"
-fable_model = "gpt-5.6-sol"
-
-[provider.xiaomi]
-url = "https://token-plan-cn.xiaomimimo.com/anthropic"
-token_var = "XIAOMI_TOKEN"
-haiku_model = "mimo-v2.5-pro"
-sonnet_model = "mimo-v2.5-pro"
-opus_model = "mimo-v2.5-pro"
-fable_model = "mimo-v2.5-pro"
-
-[provider.xiaomi-ultraspeed]
-url = "https://token-plan-cn.xiaomimimo.com/anthropic"
-token_var = "MIMO_API_KEY"
-haiku_model = "mimo-v2.5-pro-ultraspeed"
-sonnet_model = "mimo-v2.5-pro-ultraspeed"
-opus_model = "mimo-v2.5-pro-ultraspeed"
-fable_model = "mimo-v2.5-pro-ultraspeed"
+haiku_model = "nvidia/nemotron-3-ultra-550b-a55b:free[1m]"
+sonnet_model = "nvidia/nemotron-3-ultra-550b-a55b:free[1m]"
+opus_model = "nvidia/nemotron-3-ultra-550b-a55b:free[1m]"
+fable_model = "nvidia/nemotron-3-ultra-550b-a55b:free[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
 
 [provider.doubao]
 url = "https://ark.cn-beijing.volces.com/api/compatible"
@@ -211,14 +146,23 @@ haiku_model = "doubao-seed-evolving"
 sonnet_model = "doubao-seed-evolving"
 opus_model = "doubao-seed-evolving"
 fable_model = "doubao-seed-evolving"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
 
 [provider.ark-glm]
 url = "https://ark.cn-beijing.volces.com/api/coding"
 token_var = "ARK_TOKEN"
-haiku_model = "glm-5.2"
-sonnet_model = "glm-5.2"
-opus_model = "glm-5.2"
-fable_model = "glm-5.2"
+haiku_model = "glm-5.3[1m]"
+sonnet_model = "glm-5.3[1m]"
+opus_model = "glm-5.3[1m]"
+fable_model = "glm-5.3[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
 
 [provider.ark-auto]
 url = "https://ark.cn-beijing.volces.com/api/coding"
@@ -227,6 +171,36 @@ haiku_model = "ark-code-latest"
 sonnet_model = "ark-code-latest"
 opus_model = "ark-code-latest"
 fable_model = "ark-code-latest"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.xiaomi]
+url = "https://token-plan-cn.xiaomimimo.com/anthropic"
+token_var = "XIAOMI_TOKEN"
+haiku_model = "mimo-v2.5-pro[1m]"
+sonnet_model = "mimo-v2.5-pro[1m]"
+opus_model = "mimo-v2.5-pro[1m]"
+fable_model = "mimo-v2.5-pro[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1050000",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.xiaomi-ultraspeed]
+url = "https://token-plan-cn.xiaomimimo.com/anthropic"
+token_var = "MIMO_API_KEY"
+haiku_model = "mimo-v2.5-pro-ultraspeed[1m]"
+sonnet_model = "mimo-v2.5-pro-ultraspeed[1m]"
+opus_model = "mimo-v2.5-pro-ultraspeed[1m]"
+fable_model = "mimo-v2.5-pro-ultraspeed[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1050000",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
 
 [provider.yuyu]
 url = "https://app.yylx.io"
@@ -234,45 +208,255 @@ token_var = "YUYU_TOKEN"
 extra_flags = [
   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
   "CLAUDE_CODE_ATTRIBUTION_HEADER=0",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
 ]
 
-[provider.xianyu]
-url = "http://103.236.76.197:11223/anthropic"
-token_var = "XIANYU_TOKEN"
-haiku_model = "kimi-k3"
-sonnet_model = "kimi-k3"
-opus_model = "kimi-k3"
-fable_model = "kimi-k3"
-extra_flags = "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1"
-
-[provider.deepseek]
-url = "https://api.deepseek.com/anthropic"
-token_var = "DS_TOKEN"
-haiku_model = "deepseek-v4-flash"
-sonnet_model = "deepseek-v4-flash"
-opus_model = "deepseek-v4-flash"
-fable_model = "deepseek-v4-flash"
-extra_flags = "CLAUDE_CODE_EFFORT_LEVEL=max"
-
-[provider.deepseek-xianyu]
-url = "http://124.223.194.126:52013"
-token_var = "XIANYU_DS_TOKEN"
-haiku_model = "deepseek-v4-flash"
-sonnet_model = "deepseek-v4-flash"
-opus_model = "deepseek-v4-flash"
-fable_model = "deepseek-v4-flash"
-extra_flags = "CLAUDE_CODE_EFFORT_LEVEL=max"
-
-
-[provider.kimi]
-url = "https://api.kimi.com/coding/"
-token_var = "KIMI_TOKEN"
-haiku_model = "kimi-for-coding"
-sonnet_model = "k3"
-opus_model = "k3"
-fable_model = "k3"
+[provider.cliproxyapi]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "deepseek-v4.1-flash[1m]"
+sonnet_model = "deepseek-v4.1-flash[1m]"
+opus_model = "qwen3.8-max[1m]"
+fable_model = "kimi/kimi-k3[1m]"
 extra_flags = [
-  "CLAUDE_CODE_EFFORT_LEVEL=high",
-  "CLAUDE_CODE_AUTO_COMPACT_WINDOW=1048576",
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-claude]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "claude-sonnet-5-5-high"
+sonnet_model = "claude-sonnet-5-5-high"
+opus_model = "claude-opus-5-5-high"
+fable_model = "claude-opus-5-5-high"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.cliproxyapi-qwen]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "qwen3.8-flash[1m]"
+sonnet_model = "qwen3.8-max[1m]"
+opus_model = "qwen3.8-max[1m]"
+fable_model = "qwen3.8-max[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-glm]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
+sonnet_model = "bailian/ZHIPU/GLM-5.3[1m]"
+opus_model = "bailian/ZHIPU/GLM-5.3[1m]"
+fable_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-glm-fast]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
+sonnet_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
+opus_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
+fable_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-kimi]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "kimi/kimi-k3[1m]"
+sonnet_model = "kimi/kimi-k3[1m]"
+opus_model = "kimi/kimi-k3[1m]"
+fable_model = "kimi/kimi-k3[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-minimax]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "bailian/MiniMax/MiniMax-M3.1-Flash[1m]"
+sonnet_model = "bailian/MiniMax/MiniMax-M3.1-Flash[1m]"
+opus_model = "bailian/MiniMax/MiniMax-M3.1-Flash[1m]"
+fable_model = "bailian/MiniMax/MiniMax-M3.1-Flash[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-doubao]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "doubao-seed-evolving"
+sonnet_model = "doubao-seed-evolving"
+opus_model = "doubao-seed-evolving"
+fable_model = "doubao-seed-evolving"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.cliproxyapi-gemini]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "gemini-3.1-flash-lite[1m]"
+sonnet_model = "gemini-3.8-flash-high[1m]"
+opus_model = "gemini-3.8-flash-high[1m]"
+fable_model = "gemini-3.8-flash-high[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-grok]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "grok-4.6"
+sonnet_model = "grok-4.6"
+opus_model = "grok-4.6"
+fable_model = "grok-4.6"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.cliproxyapi-deepseek]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "bailian/deepseek-v4.1-flash[1m]"
+sonnet_model = "bailian/deepseek-v4.1-flash[1m]"
+opus_model = "bailian/deepseek-v4-pro[1m]"
+fable_model = "bailian/deepseek-v4-pro[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576"
+]
+
+[provider.cliproxyapi-gpt]
+url = "http://${CLIPROXYAPI_HOST}:${CLIPROXYAPI_HOST_PORT}"
+token_var = "CLIPROXYAPI_TOKEN"
+haiku_model = "gpt-6-luna[1m]"
+sonnet_model = "gpt-5.6-terra[1m]"
+opus_model = "gpt-6.1-sol[1m]"
+fable_model = "gpt-6.1-sol[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1050000"
+]
+
+[provider.cliproxyapi-muse-spark]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "bailian/qwen3.8-flash[1m]"
+sonnet_model = "bailian/qwen3.8-flash[1m]"
+opus_model = "bailian/qwen3.8-flash[1m]"
+fable_model = "bailian/qwen3.8-flash[1m]"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
   "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.hy4-dev]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "hunyuan-eval/hy4-dev[1m]"
+sonnet_model = "hunyuan-eval/hy4-dev[1m]"
+opus_model = "hunyuan-eval/hy4-dev[1m]"
+fable_model = "hunyuan-eval/hy4-dev[1m]"
+small_fast_model = "antigravity/gemini-3.5-flash-lite"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.magpie-writing]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "codex/gpt-6.1-terra"
+sonnet_model = "codex/gpt-6.1-terra"
+opus_model = "codex/gpt-6.1-sol"
+fable_model = "codex/gpt-6.1-sol"
+small_fast_model = "antigravity/gemini-3.5-flash-lite"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.magpie-fast]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "bailian/qwen-plus[1m]"
+sonnet_model = "bailian/qwen-plus[1m]"
+opus_model = "bailian/qwen-plus[1m]"
+fable_model = "bailian/qwen-plus[1m]"
+small_fast_model = "antigravity/gemini-3.5-flash-lite"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.magpie-vision]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "bailian/xiaomi/mimo-v2.6-pro-ultraspeed[1m]"
+sonnet_model = "bailian/xiaomi/mimo-v2.6-pro-ultraspeed[1m]"
+opus_model = "bailian/xiaomi/mimo-v2.6-pro-ultraspeed[1m]"
+fable_model = "bailian/xiaomi/mimo-v2.6-pro-ultraspeed[1m]"
+small_fast_model = "antigravity/gemini-3.5-flash-lite"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.magpie-codex]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "codex/gpt-6-luna[1m]"
+sonnet_model = "codex/gpt-6.1-terra[1m]"
+opus_model = "codex/gpt-6.1-sol[1m]"
+fable_model = "codex/gpt-6.1-sol[1m]"
+small_fast_model = "antigravity/gemini-3.5-flash-lite"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
+]
+
+[provider.magpie]
+url = "http://10.10.0.195:3425"
+token_var = "MAGPIE_API_KEY"
+haiku_model = "group/lite"
+sonnet_model = "group/flash"
+opus_model = "group/pro"
+fable_model = "group/ultra"
+small_fast_model = "group/lite"
+extra_flags = [
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+  "CLAUDE_CODE_MAX_CONTEXT_TOKENS=1048576",
+  "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1"
 ]

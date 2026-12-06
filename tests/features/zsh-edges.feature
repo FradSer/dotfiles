@@ -16,3 +16,8 @@ Feature: Shell shortcuts preserve failures and argument boundaries
     Then cd receives the corresponding directory as one argument
     When brewst is invoked
     Then brew receives the complete Brewfile path as one argument
+
+  Scenario: Function definitions replace pre-existing aliases cleanly
+    Given reload and esecret are defined as aliases
+    When 30-aliases.zsh is sourced with alias expansion enabled
+    Then reload and esecret are defined as functions without syntax errors

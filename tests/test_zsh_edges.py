@@ -62,6 +62,19 @@ class ShortcutTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.splitlines(), ["bundle", f"--file={self.home}/.local/share/chezmoi/Brewfile"])
 
+    def test_functions_override_existing_aliases(self):
+        result = self.shell(f'''
+            setopt aliases
+            alias reload="source $HOME/.zshrc"
+            alias esecret="vim ~/.config/zsh/.secret"
+            source {RC}/30-aliases.zsh
+            functions reload
+            functions esecret
+        ''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("exec", result.stdout)
+        self.assertIn("editor=", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

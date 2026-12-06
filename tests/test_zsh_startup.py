@@ -23,7 +23,9 @@ class StartupTests(unittest.TestCase):
         config = self.home / ".config/zsh"
         config.mkdir(parents=True)
         (config / "rc.d").symlink_to(RC, target_is_directory=True)
-        result = subprocess.run(["/bin/zsh", "-f", "-i", "-c", f'source {ROOT}/dot_zshenv; source {ROOT}/dot_zshrc'],
+        # dot_zshenv adds Homebrew to PATH, so the bare PATH is restored to keep
+        # this the "no optional tools" scenario.
+        result = subprocess.run(["/bin/zsh", "-f", "-i", "-c", f'source {ROOT}/dot_zshenv; path=(/usr/bin /bin); source {ROOT}/dot_zshrc'],
                                 env=self.env, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "")
@@ -36,6 +38,17 @@ class StartupTests(unittest.TestCase):
         ignored = (ROOT / ".chezmoiignore").read_text().splitlines()
         self.assertIn("tests", ignored)
         self.assertIn(".memory", ignored)
+        self.assertIn("**/__pycache__/**", ignored)
+        self.assertIn("AGENTS.md", ignored)
+
+    def test_generated_files_are_not_managed(self):
+        result = subprocess.run(["chezmoi", "managed", "--include=files"],
+                                text=True, capture_output=True, check=True)
+        managed = result.stdout.splitlines()
+        self.assertNotIn("__pycache__", result.stdout)
+        self.assertNotIn("AGENTS.md", managed)
+        self.assertIn(".codex/AGENTS.md", managed)
+        self.assertIn(".pi/agent/AGENTS.md", managed)
 
     def test_optional_plugins(self):
         result = self.shell(f'source {RC}/00-init.zsh; source {RC}/90-plugins.zsh')
@@ -100,10 +113,25 @@ class StartupTests(unittest.TestCase):
         result = self.shell(f'source {ROOT}/dot_zshenv; source {RC}/20-settings.zsh; print -r -- "$EDITOR"')
         self.assertEqual(result.stdout, "custom-editor --wait\n")
 
+    def test_universal_environment_adds_tool_paths_once(self):
+        (self.home / ".local/bin").mkdir(parents=True)
+        result = self.shell(f'source {ROOT}/dot_zshenv; print -l -- $path')
+        self.assertEqual(result.stderr, "")
+        entries = result.stdout.splitlines()
+        self.assertEqual(entries.count(str(self.home / ".local/bin")), 1)
+        self.assertEqual(entries.count("/usr/bin"), 1)
+        if Path("/opt/homebrew/bin").is_dir():
+            self.assertEqual(entries.count("/opt/homebrew/bin"), 1)
+            self.assertEqual(entries.count("/opt/homebrew/sbin"), 1)
+        again = self.shell(f'source {ROOT}/dot_zshenv; source {ROOT}/dot_zshenv; print -l -- $path')
+        self.assertEqual(again.stdout.splitlines(), entries)
+
     def test_tips_are_opt_in(self):
-        result = subprocess.run(["/bin/zsh", "-f", "-i", "-c", f'source {RC}/95-tips.zsh'],
-                                env=self.env, text=True, capture_output=True)
-        self.assertEqual(result.stdout, "")
+        result = self.shell(f'source {RC}/40-functions.zsh; print -r -- "${{functions[terminal-tip]}}"')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        self.assertIn("autoload", result.stdout)
+        self.assertEqual(len(result.stdout.splitlines()), 1)
 
     def test_secret_editor_accepts_arguments(self):
         executable = self.home / "test editor"

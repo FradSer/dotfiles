@@ -11,6 +11,10 @@ if [[ -n "$_BREW_PREFIX" && -r "$_BREW_PREFIX/share/evalcache/evalcache.plugin.z
   source "$_BREW_PREFIX/share/evalcache/evalcache.plugin.zsh"
 fi
 
+# NOTE: evalcache has no cache invalidation. After a `brew upgrade` of a cached
+# tool (starship/fzf/zoxide), remove ~/.zsh-evalcache so the next shell caches
+# the new version's init output.
+
 # Cache starship init using evalcache
 if type starship &>/dev/null; then
   if (( $+functions[_evalcache] )); then
@@ -20,10 +24,4 @@ if type starship &>/dev/null; then
   fi
 fi
 
-# fnm (Fast Node Manager)
-# Do NOT evalcache this: `fnm env` mints a per-shell multishell symlink, so a
-# cached copy makes every terminal share one — `fnm use` then leaks across all
-# shells. The call is ~9ms, so eval it directly.
-if type fnm &>/dev/null; then
-  eval "$(fnm env --use-on-cd --version-file-strategy=recursive --resolve-engines --corepack-enabled --shell zsh)"
-fi
+# Node.js is provided by mise (shims mode, see ~/.zprofile section 10).

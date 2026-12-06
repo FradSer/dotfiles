@@ -9,3 +9,5 @@ CLAUDE.md
 .git-agent
 tests
 .memory
+AGENTS.md
+**/__pycache__/**

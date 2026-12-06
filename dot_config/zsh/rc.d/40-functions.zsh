@@ -2,6 +2,9 @@
 # Utility Functions
 # ==========================================
 
+# terminal-tip: body in ~/.config/zsh/functions/terminal-tip, read on first use
+autoload -Uz terminal-tip
+
 # mkcd: mkdir + cd in one step
 mkcd() {
   mkdir -p "$1" && cd "$1"
@@ -63,6 +66,16 @@ cdf() {
 # quick-look: trigger macOS Quick Look from terminal
 quick-look() {
   qlmanage -p "$@" &>/dev/null
+}
+
+# cot: open current directory by default, or open specified paths
+unalias cot 2>/dev/null || true
+cot() {
+  if (( $# == 0 )); then
+    command cot .
+  else
+    command cot "$@"
+  fi
 }
 
 # rmdsstore: clean .DS_Store files recursively

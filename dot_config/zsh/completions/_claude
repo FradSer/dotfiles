@@ -20,6 +20,10 @@ options=(
   "--dangerously-skip-permissions[Skip permission prompts]"
 )
 if (( wrapper_prefix )); then
+  provider_names=("${(@f)$( _claude_providers_load && print -rl -- "${_CLAUDE_PROVIDER_NAMES[@]}" )}")
+  for name in "${provider_names[@]}"; do
+    [[ -n "$name" ]] && options+=("--${name}[Use provider ${name}]")
+  done
   options+=(
     "--provider[Use a configured provider]:provider:->provider"
     "--yolo[Enable --dangerously-skip-permissions]"

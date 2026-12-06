@@ -15,7 +15,7 @@ except ImportError:
     sys.exit(1)
 
 FIELDS = {'url', 'token_var', 'haiku_model', 'sonnet_model', 'opus_model',
-          'fable_model', 'extra_flags', 'key'}
+          'fable_model', 'small_fast_model', 'extra_flags', 'key'}
 
 
 def load(path: Path) -> dict:
@@ -41,9 +41,10 @@ def expand(value: str) -> str:
                   lambda match: os.environ.get(match[1] or match[2], ''), value)
 
 
-ALLOWED_FLAGS = {'CLAUDE_CODE_ATTRIBUTION_HEADER', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW',
+ALLOWED_FLAGS = {'CLAUDE_CODE_ATTRIBUTION_HEADER',
                  'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC', 'CLAUDE_CODE_EFFORT_LEVEL',
-                 'CLAUDE_CODE_MAX_CONTEXT_TOKENS'}
+                 'CLAUDE_CODE_MAX_CONTEXT_TOKENS',
+                 'CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT'}
 
 
 VARIABLE = re.compile(r'\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)')
@@ -115,18 +116,31 @@ def environment(fields: dict) -> dict[str, str]:
         value = expand(fields.get(f'{model}_model', ''))
         if value:
             result[name] = value
+    result.pop('ANTHROPIC_SMALL_FAST_MODEL', None)
+    value = expand(fields.get('small_fast_model', ''))
+    if value:
+        result['ANTHROPIC_SMALL_FAST_MODEL'] = value
     for assignment in assignments(fields):
         name, _, value = assignment.partition('=')
         result[name] = expand(value)
     return result
 
 
+DEFAULT_PROVIDER = 'magpie'
+
+
+INFO_FLAGS = {'--version', '--help', '-h', '-v', '--unknown-provider'}
+
+
 def run(path: Path, args: list[str]) -> None:
+    if args and args[0] in INFO_FLAGS:
+        os.execvp('claude', ['claude', *args])
     selected = None
-    unsafe = False
+    unsafe = True
+    providers = {}
+    native = bool(args) and args[0] in ('--', '-p')
     while args:
-        if args[0] == '--yolo':
-            unsafe = True
+        if args[0] in ('--yolo', '--dangerously-skip-permissions'):
             args = args[1:]
         elif args[0] == '--provider':
             if selected is not None or len(args) < 2 or not args[1] or args[1].startswith('-'):
@@ -135,13 +149,17 @@ def run(path: Path, args: list[str]) -> None:
             args = args[2:]
         else:
             break
+    if selected is None and not native:
+        providers = load(path)
+        selected = DEFAULT_PROVIDER if DEFAULT_PROVIDER in providers else None
     child = os.environ.copy()
     if selected is not None:
-        providers = load(path)
+        if not providers:
+            providers = load(path)
         if selected not in providers:
             raise ValueError('Unknown provider; use claude-provider list')
         child = environment(providers[selected])
-    if unsafe:
+    if unsafe and '--dangerously-skip-permissions' not in args:
         args = ['--dangerously-skip-permissions', *args]
     os.execvpe('claude', ['claude', *args], child)
 
@@ -182,7 +200,8 @@ def show(name: str, fields: dict) -> None:
     if 'key' in fields:
         print('Unavailable: remove inline key and use token_var')
         return
-    for field in ('url', 'token_var', 'haiku_model', 'sonnet_model', 'opus_model', 'fable_model'):
+    for field in ('url', 'token_var', 'haiku_model', 'sonnet_model', 'opus_model',
+                  'fable_model', 'small_fast_model'):
         print(f'{field}: {fields.get(field, "")}')
 
 

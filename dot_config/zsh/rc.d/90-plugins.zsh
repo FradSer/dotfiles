@@ -15,13 +15,14 @@ _zsh_autosuggest_strategy_histcomp() {
 }
 typeset -ga ZSH_AUTOSUGGEST_STRATEGY=(histcomp)
 
-# Completion widgets precede syntax highlighting.
+# fzf-tab must load after compinit but before plugins that wrap widgets
+# (autosuggestions, autopair); syntax highlighting stays last.
 () {
   [[ -n "$_BREW_PREFIX" ]] || return 0
   local plugin
   for plugin in \
-    share/zsh-autosuggestions/zsh-autosuggestions.zsh \
     opt/fzf-tab/share/fzf-tab/fzf-tab.zsh \
+    share/zsh-autosuggestions/zsh-autosuggestions.zsh \
     share/zsh-autopair/autopair.zsh \
     share/zsh-you-should-use/you-should-use.plugin.zsh \
     share/zsh-history-substring-search/zsh-history-substring-search.zsh \
