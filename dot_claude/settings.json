@@ -1,99 +1,20 @@
 {
+  "env": {
+    "CLAUDE_CODE_EFFORT_LEVEL": "max"
+  },
   "permissions": {
     "allow": [
-      "Bash(uv *)",
-      "Bash(uvx *)",
-      "Bash(python *)",
-      "Bash(python3 *)",
-      "Bash(ruff *)",
-      "Bash(black *)",
-      "Bash(mypy *)",
-      "Bash(pyright *)",
-      "Bash(pytest *)",
-      "Bash(poetry *)",
-      "Bash(pip *)",
-      "Bash(pipx *)",
-      "Bash(pnpm *)",
-      "Bash(bun *)",
-      "Bash(bunx *)",
-      "Bash(npm *)",
-      "Bash(npx *)",
-      "Bash(yarn *)",
-      "Bash(deno *)",
-      "Bash(node *)",
-      "Bash(tsx *)",
-      "Bash(tsc *)",
-      "Bash(biome *)",
-      "Bash(eslint *)",
-      "Bash(prettier *)",
-      "Bash(vitest *)",
-      "Bash(jest *)",
-      "Bash(turbo *)",
-      "Bash(nx *)",
-      "Bash(cargo *)",
-      "Bash(rustup *)",
-      "Bash(rustc *)",
-      "Bash(rustfmt *)",
-      "Bash(swift *)",
-      "Bash(swiftc *)",
-      "Bash(xcodebuild *)",
-      "Bash(xcrun *)",
-      "Bash(go *)",
-      "Bash(gofmt *)",
-      "Bash(make *)",
-      "Bash(just *)",
-      "Bash(cmake *)",
-      "Bash(ninja *)",
-      "Bash(gh *)",
-      "Bash(docker *)",
-      "Bash(kubectl *)",
-      "Bash(curl *)",
-      "Bash(wget *)",
-      "Bash(jq *)",
-      "Bash(yq *)",
-      "Bash(rg *)",
-      "Bash(fd *)",
-      "Bash(mkdir *)",
-      "Bash(touch *)",
-      "Bash(mv *)",
-      "Bash(cp *)",
-      "Bash(ln *)",
-      "Bash(chmod *)",
-      "Bash(* --version)",
-      "Bash(* --help)",
       "WebSearch",
       "WebFetch"
     ],
-    "defaultMode": "auto"
-  },
-  "hooks": {
-    "Stop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay -v 0.3 /System/Library/Sounds/Purr.aiff 2>/dev/null || true"
-          },
-          {
-            "type": "command",
-            "command": "$HOME/.claude/consolidate-memory.sh"
-          }
-        ]
-      }
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./secrets/**)"
     ],
-    "StopFailure": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay -v 0.3 /System/Library/Sounds/Submarine.aiff 2>/dev/null || true"
-          }
-        ]
-      }
-    ]
+    "defaultMode": "bypassPermissions"
   },
+  "model": "sonnet",
   "worktree": {
     "baseRef": "fresh"
   },
@@ -102,23 +23,22 @@
     "command": "$HOME/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "context7@claude-plugins-official": false,
-    "git@frad-dotclaude": true,
-    "gitflow@frad-dotclaude": true,
-    "playground@claude-plugins-official": true,
-    "refactor@frad-dotclaude": false,
-    "document-skills@anthropic-agent-skills": false,
     "github@frad-dotclaude": true,
     "exa-mcp-server@exa-mcp-server": true,
-    "impeccable@impeccable": false,
-    "superpowers@frad-dotclaude": true,
+    "impeccable@impeccable": true,
     "skill-creator@claude-plugins-official": true,
     "acpx@frad-dotclaude": true,
     "code-context@frad-dotclaude": true,
-    "office@frad-dotclaude": true,
     "cloudflare@cloudflare": true,
+    "paper-desktop@paper": true,
+    "playground@claude-plugins-official": true,
+    "lark@frad-dotclaude": true,
+    "utils@frad-dotclaude": true,
+    "pi@frad-dotclaude": true,
+    "hardware@frad-dotclaude": true,
+    "office@frad-dotclaude": true,
     "codex@openai-codex": true,
-    "paper-desktop@paper": true
+    "memory@frad-dotclaude": true
   },
   "extraKnownMarketplaces": {
     "frad-dotclaude": {
@@ -141,8 +61,8 @@
       }
     }
   },
-  "effortLevel": "xhigh",
-  "askUserQuestionTimeout": "5m",
+  "language": "中文",
+  "askUserQuestionTimeout": "60s",
   "tui": "fullscreen",
   "channelsEnabled": true,
   "allowedChannelPlugins": [
@@ -160,6 +80,7 @@
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
+  "editorMode": "normal",
   "verbose": false,
   "switchModelsOnFlag": true,
   "teammateMode": "auto",
@@ -167,6 +88,18 @@
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": false,
-  "model": "sonnet"
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(make check:*)",
+      "Bash(make typecheck:*)",
+      "Bash(pnpm run check:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(pnpm publish:*)",
+      "Bash(npm publish:*)"
+    ]
+  },
+  "voiceEnabled": false
 }

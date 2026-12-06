@@ -26,7 +26,7 @@ repo="${0:A:h:h}"
   export PATH="$tmp/bin:$PATH"
   CLAUDE_PROVIDER_TOOL="$repo/dot_config/zsh/executable_claude-provider.py"
   source "$repo/dot_config/zsh/rc.d/10-ai-claude.zsh"
-  CLAUDE_PROVIDERS_FILE="$repo/dot_config/zsh/dot_claude-providers.toml"
+  CLAUDE_PROVIDERS_FILE="$repo/dot_config/zsh/private_dot_claude-providers.toml"
   _claude_providers_load
   count=0
   for provider in "${_CLAUDE_PROVIDER_NAMES[@]}"; do

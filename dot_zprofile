@@ -41,16 +41,13 @@ export BUN_INSTALL="$HOME/.bun"
 # 6. uv / local bin
 export PATH="$HOME/.local/bin:$PATH"
 
-# 7. amp
-[[ -d "$HOME/.amp/bin" ]] && export PATH="$HOME/.amp/bin:$PATH"
-
-# 8. opencode
+# 7. opencode
 [[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
 
-# 9. antigravity
+# 8. antigravity
 [[ -d "$HOME/.antigravity/antigravity/bin" ]] && export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
-# 10. mise (Node.js, shims mode)
+# 9. mise (Node.js, shims mode)
 # mise's documented zprofile form. Shims resolve node per-cwd from each
 # project's mise.toml (native config; .nvmrc/.node-version intentionally not
 # read) with no per-shell state, so agent/snapshot shells inherit a node.

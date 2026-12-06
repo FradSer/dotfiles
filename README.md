@@ -29,22 +29,23 @@ The bootstrap script:
 2. Installs Homebrew when missing and runs the Brewfile.
 3. Initializes and applies the dotfiles, creates an empty local secrets file if needed, and creates the development workspace.
 4. Sets global Git identity and ignores, configures pinentry-mac, and restarts gpg-agent.
-5. Sets up Node.js LTS with fnm and pnpm through Corepack; installs Bun and uv when missing.
+5. Sets up Node.js LTS with mise (shims mode) and pnpm through Corepack; installs Bun and uv when missing.
 6. Attempts to install amp, opencode, Claude Code, Gemini CLI, and Codex. These agent installation failures are treated as optional; check the output rather than assuming every CLI was installed.
 
-The Brewfile includes Go, Rust, fnm, Python, shell plugins, Git tools, and GUI apps including Ghostty, Cursor, and Zed. Qwen has a shell wrapper but no bootstrap installation step. Authentication for AI tools is separate from installation. Open a new terminal when setup finishes.
+The Brewfile includes Go, Rust, mise, Python, shell plugins, Git tools, and GUI apps including Ghostty, Cursor, and Zed. Qwen has a shell wrapper but no bootstrap installation step. Authentication for AI tools is separate from installation. Open a new terminal when setup finishes.
 
 ## Managed files
 
-chezmoi maps `dot_` to a leading dot and strips `executable_` while setting executable permissions. Configurations are static, without chezmoi templates.
+chezmoi maps `dot_` to a leading dot, strips `executable_` while setting executable permissions, and applies `private_` files with mode 600. Configurations are static, without chezmoi templates.
 
 | Source | Destination or purpose |
 | --- | --- |
 | `dot_zshenv`, `dot_zprofile`, `dot_zshrc` | `~/.zshenv`, `~/.zprofile`, `~/.zshrc` |
 | `dot_config/zsh/rc.d/` | `~/.config/zsh/rc.d/`, ordered shell modules |
 | `dot_config/zsh/completions/` | Claude and provider command completion |
+| `dot_config/zsh/functions/` | `~/.config/zsh/functions/`, autoloaded shell functions |
 | `dot_config/zsh/executable_claude-provider.py` | `~/.config/zsh/claude-provider.py`, provider parsing and execution |
-| `dot_config/zsh/dot_claude-providers.toml` | `~/.config/zsh/.claude-providers.toml`, provider definitions |
+| `dot_config/zsh/private_dot_claude-providers.toml` | `~/.config/zsh/.claude-providers.toml`, provider definitions, applied with mode 600 |
 | `dot_config/ghostty/config` | `~/.config/ghostty/config` |
 | `dot_config/starship.toml` | `~/.config/starship.toml` |
 | `dot_claude/settings.json` | `~/.claude/settings.json` |
@@ -57,24 +58,23 @@ chezmoi maps `dot_` to a leading dot and strips `executable_` while setting exec
 
 ## Zsh
 
-`.zshenv` holds universal variables. `.zprofile` sets login-shell tool paths. `.zshrc` loads secrets, optional tool environments, the numbered modules, and finally `~/.zshrc.local`.
+`.zshenv` holds universal variables and puts Homebrew and `~/.local/bin` on PATH for every shell, including non-interactive ones. `.zprofile` sets the remaining login-shell tool paths. `.zshrc` loads secrets, optional tool environments, the numbered modules, and finally `~/.zshrc.local`.
 
 | Module | Purpose |
 | --- | --- |
-| `00-init.zsh` | Homebrew prefix discovery, optional evalcache, Starship, per-shell fnm initialization |
-| `05-compinit.zsh` | Completion paths and cache, matching rules, local Bun completion after compinit |
+| `00-init.zsh` | Homebrew prefix discovery, optional evalcache, Starship; Node.js provided by mise shims from `.zprofile` |
+| `05-compinit.zsh` | Completion paths and cache, matching rules, SSH host completion, local Bun completion after compinit |
 | `10-ai-claude.zsh` | Claude wrapper and provider-management entry points |
 | `11-ai-others.zsh` | Codex, Gemini, and Qwen wrappers |
 | `20-settings.zsh` | History, directory search paths, and color settings |
 | `25-fzf.zsh` | File/content search, Git pickers, and process selection |
-| `30-aliases.zsh` | Git aliases, directory shortcuts, secret editor, and shell restart |
-| `40-functions.zsh` | Clipboard paths, archive extraction, Finder navigation, and file helpers |
+| `30-aliases.zsh` | Git aliases, directory shortcuts, eza and bat wrappers, secret editor, and shell restart |
+| `40-functions.zsh` | Clipboard paths, archive extraction, Finder navigation, file helpers, and the autoloaded `terminal-tip` |
 | `80-keybindings.zsh` | Sudo toggle, clipboard widget, job control, and command-line editing |
 | `90-plugins.zsh` | Autosuggestions, fzf-tab, autopair, you-should-use, history search, and highlighting |
-| `95-tips.zsh` | Opt-in `terminal-tip` command |
 | `99-zoxide.zsh` | Late zoxide initialization |
 
-Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file; chezmoi manages only its loader, which skips unreadable or empty files. Tips do not print automatically, though evalcache may report first-use cache creation.
+Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file; chezmoi manages only its loader, which skips unreadable or empty files. The opt-in `terminal-tip` command lives in `dot_config/zsh/functions/terminal-tip` and is read on first use, so nothing prints automatically; evalcache may report first-use cache creation.
 
 ### Commands and keys
 
@@ -88,11 +88,11 @@ Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file;
 
 ## AI wrappers and providers
 
-The wrappers do not add permission-bypass flags by default. Claude's separately managed settings use permission mode `auto` and include permission allowances; review [dot_claude/settings.json](dot_claude/settings.json) before applying them.
+Claude runs through the Python helper with the `magpie` provider and `--dangerously-skip-permissions` by default. Explicit `--NAME`, `--provider NAME`, `--yolo`, or `--dangerously-skip-permissions` keeps the same bypass; any named provider replaces `magpie`. Claude's managed settings also set `defaultMode` to `bypassPermissions`; review [dot_claude/settings.json](dot_claude/settings.json) before applying them.
 
-Codex, Gemini, and Qwen recognize `--yolo` only as the first argument. Claude recognizes a contiguous leading prefix of `--provider NAME` and `--yolo`; the first native argument ends wrapper parsing. Thus `claude --system-prompt --yolo` passes the literal prompt value without enabling bypass. `--` also ends wrapper parsing.
+Codex, Gemini, and Qwen recognize `--yolo` only as the first argument. Claude recognizes a contiguous leading prefix of `--provider NAME`, `--NAME`, `--yolo`, and `--dangerously-skip-permissions`; the first native argument ends wrapper parsing. Thus `claude --system-prompt --yolo` passes the literal prompt value. A leading `--` is also accepted as a wrapper argument; explicit bypass flags are not duplicated.
 
-Claude's leading wrapper options and provider management require Python 3.11+ with `tomllib`, supplied by the Brewfile. Native-first calls, and calls with no arguments, do not require the Python helper or a valid provider file.
+Claude's provider selection and management require Python 3.11+ with `tomllib`, supplied by the Brewfile. Native-first calls do not require a valid provider file; `--version` and `--help` remain transparent. If the helper is missing, the wrapper falls back to native Claude.
 
 ```bash
 claude-provider list
@@ -101,7 +101,7 @@ claude-provider edit
 claude --provider cliproxyapi-qwen
 ```
 
-`cpf` aliases `claude-provider`. Provider selection is explicit, not automatic failover. The old `claude --NAME` syntax, provider TUI, and add/remove subcommands are removed; add or delete TOML sections through the editor.
+`cpf` aliases `claude-provider`. Claude defaults to `magpie`; other providers must be selected explicitly, with no automatic failover. The provider TUI and add/remove subcommands are removed; add or delete TOML sections through the editor.
 
 - Use `token_var` to name an exported credential variable. Inline `key` fields are unsupported.
 - URL, model, and extra-flag values support `$VAR` and `${VAR}` expansion without shell execution. Extra flags are restricted to the Claude tuning variables allowed by the Python helper; expanded spaces remain literal data.

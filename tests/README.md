@@ -7,7 +7,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'
 zsh -f tests/claude-provider.zsh
 zsh -f tests/utilities.zsh
 (
-  for file in dot_zshenv dot_zprofile dot_zshrc dot_config/zsh/rc.d/*.zsh dot_config/zsh/completions/_*; do
+  for file in dot_zshenv dot_zprofile dot_zshrc dot_config/zsh/rc.d/*.zsh dot_config/zsh/functions/* dot_config/zsh/completions/_*; do
     zsh -n "$file" || exit 1
   done
 )

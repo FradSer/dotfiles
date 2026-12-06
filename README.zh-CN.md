@@ -29,22 +29,23 @@ zsh bootstrap.sh
 2. 在缺失时安装 Homebrew，并执行 Brewfile。
 3. 初始化并应用 dotfiles，按需创建空的本机 secrets 文件，并创建开发工作目录。
 4. 设置全局 Git 身份与忽略规则，配置 pinentry-mac，并重启 gpg-agent。
-5. 通过 fnm 配置 Node.js LTS，通过 Corepack 启用 pnpm；在缺失时安装 Bun 和 uv。
+5. 通过 mise（shims 模式）配置 Node.js LTS，通过 Corepack 启用 pnpm；在缺失时安装 Bun 和 uv。
 6. 尝试安装 amp、opencode、Claude Code、Gemini CLI 和 Codex。这些代理工具的安装失败不会阻止后续步骤，请检查输出，不要假定所有 CLI 都已安装。
 
-Brewfile 包含 Go、Rust、fnm、Python、shell 插件、Git 工具，以及 Ghostty、Cursor、Zed 等 GUI 应用。Qwen 有 shell 包装函数，但没有引导安装步骤。AI 工具的认证需另行完成。安装结束后请打开新终端。
+Brewfile 包含 Go、Rust、mise、Python、shell 插件、Git 工具，以及 Ghostty、Cursor、Zed 等 GUI 应用。Qwen 有 shell 包装函数，但没有引导安装步骤。AI 工具的认证需另行完成。安装结束后请打开新终端。
 
 ## 托管文件
 
-chezmoi 将 `dot_` 映射为文件名前的点，并移除 `executable_` 前缀、设置可执行权限。配置均为静态文件，不使用 chezmoi 模板。
+chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并设置可执行权限，`private_` 文件则以 600 权限应用。配置均为静态文件，不使用 chezmoi 模板。
 
 | 源文件 | 目标位置或用途 |
 | --- | --- |
 | `dot_zshenv`, `dot_zprofile`, `dot_zshrc` | `~/.zshenv`, `~/.zprofile`, `~/.zshrc` |
 | `dot_config/zsh/rc.d/` | `~/.config/zsh/rc.d/`，按顺序加载的 shell 模块 |
 | `dot_config/zsh/completions/` | Claude 与 provider 管理命令的补全 |
+| `dot_config/zsh/functions/` | `~/.config/zsh/functions/`，按需自动加载的 shell 函数 |
 | `dot_config/zsh/executable_claude-provider.py` | `~/.config/zsh/claude-provider.py`，provider 解析与执行 |
-| `dot_config/zsh/dot_claude-providers.toml` | `~/.config/zsh/.claude-providers.toml`，provider 定义 |
+| `dot_config/zsh/private_dot_claude-providers.toml` | `~/.config/zsh/.claude-providers.toml`，provider 定义，以 600 权限应用 |
 | `dot_config/ghostty/config` | `~/.config/ghostty/config` |
 | `dot_config/starship.toml` | `~/.config/starship.toml` |
 | `dot_claude/settings.json` | `~/.claude/settings.json` |
@@ -57,24 +58,23 @@ chezmoi 将 `dot_` 映射为文件名前的点，并移除 `executable_` 前缀�
 
 ## Zsh
 
-`.zshenv` 保存通用变量，`.zprofile` 配置登录 shell 的工具路径。`.zshrc` 依次加载 secrets、可选工具环境、编号模块，最后加载 `~/.zshrc.local`。
+`.zshenv` 保存通用变量，并为所有 shell（包括非交互 shell）把 Homebrew 和 `~/.local/bin` 加入 PATH。`.zprofile` 配置其余的登录 shell 工具路径。`.zshrc` 依次加载 secrets、可选工具环境、编号模块，最后加载 `~/.zshrc.local`。
 
 | 模块 | 用途 |
 | --- | --- |
-| `00-init.zsh` | 检测 Homebrew 路径，初始化可选 evalcache、Starship 和每个 shell 独立的 fnm 环境 |
-| `05-compinit.zsh` | 补全路径与缓存、匹配规则，在 compinit 后加载本机 Bun 补全 |
+| `00-init.zsh` | 检测 Homebrew 路径，初始化可选 evalcache 和 Starship；Node.js 由 `.zprofile` 中的 mise shims 提供 |
+| `05-compinit.zsh` | 补全路径与缓存、匹配规则、SSH 主机补全，在 compinit 后加载本机 Bun 补全 |
 | `10-ai-claude.zsh` | Claude 包装函数与 provider 管理入口 |
 | `11-ai-others.zsh` | Codex、Gemini 和 Qwen 包装函数 |
 | `20-settings.zsh` | 历史记录、目录搜索路径和颜色设置 |
 | `25-fzf.zsh` | 文件与内容搜索、Git 选择器和进程选择 |
-| `30-aliases.zsh` | Git 别名、目录快捷方式、secrets 编辑与 shell 重启 |
-| `40-functions.zsh` | 路径复制、归档解压、Finder 导航和文件辅助函数 |
+| `30-aliases.zsh` | Git 别名、目录快捷方式、eza 与 bat 包装函数、secrets 编辑与 shell 重启 |
+| `40-functions.zsh` | 路径复制、归档解压、Finder 导航、文件辅助函数，以及自动加载的 `terminal-tip` |
 | `80-keybindings.zsh` | sudo 切换、剪贴板组件、任务控制和命令行编辑 |
 | `90-plugins.zsh` | 自动建议、fzf-tab、autopair、you-should-use、历史搜索和语法高亮 |
-| `95-tips.zsh` | 按需执行的 `terminal-tip` 命令 |
 | `99-zoxide.zsh` | 最后初始化 zoxide |
 
-缺失的可选插件会被跳过。生成的 `~/.bun/_bun` 文件由 Bun 管理；chezmoi 只管理加载入口，文件不可读或为空时跳过。提示不会自动输出，但 evalcache 首次创建缓存时可能显示消息。
+缺失的可选插件会被跳过。生成的 `~/.bun/_bun` 文件由 Bun 管理；chezmoi 只管理加载入口，文件不可读或为空时跳过。按需执行的 `terminal-tip` 命令位于 `dot_config/zsh/functions/terminal-tip`，首次调用时才读取，因此不会自动输出；evalcache 首次创建缓存时可能显示消息。
 
 ### 命令与快捷键
 
@@ -88,11 +88,11 @@ chezmoi 将 `dot_` 映射为文件名前的点，并移除 `executable_` 前缀�
 
 ## AI 包装函数与 provider
 
-包装函数默认不会添加权限绕过参数。单独托管的 Claude 设置使用权限模式 `auto`，并配置了权限允许列表；应用前请检查 [dot_claude/settings.json](dot_claude/settings.json)。
+Claude 默认通过 Python 工具使用 `magpie` provider 和 `--dangerously-skip-permissions`。显式传入 `--NAME`、`--provider NAME`、`--yolo` 或 `--dangerously-skip-permissions` 时仍保持绕过权限；指定的 provider 会替换 `magpie`。托管 Claude 设置的 `defaultMode` 也设为 `bypassPermissions`；应用前请检查 [dot_claude/settings.json](dot_claude/settings.json)。
 
-Codex、Gemini 和 Qwen 只识别第一个参数位置的 `--yolo`。Claude 识别命令开头连续的 `--provider NAME` 和 `--yolo`，遇到第一个原生参数后停止解析包装选项。因此，`claude --system-prompt --yolo` 会原样传递提示词值，不启用权限绕过。`--` 也会结束包装选项解析。
+Codex、Gemini 和 Qwen 只识别第一个参数位置的 `--yolo`。Claude 识别命令开头连续的 `--provider NAME`、`--NAME`、`--yolo` 和 `--dangerously-skip-permissions`，遇到第一个原生参数后停止解析包装选项。因此，`claude --system-prompt --yolo` 会原样传递提示词值。前置 `--` 也属于包装参数；显式绕过参数不会重复添加。
 
-Claude 前置包装选项和 provider 管理需要带有 `tomllib` 的 Python 3.11+，由 Brewfile 提供。以原生参数开头的调用，以及无参数调用，不需要 Python 工具或有效的 provider 文件。
+Claude 的 provider 选择与管理需要带有 `tomllib` 的 Python 3.11+，由 Brewfile 提供。以原生参数开头的调用不需要有效的 provider 文件；`--version` 和 `--help` 保持原生行为。如果工具缺失，包装函数退回原生 Claude。
 
 ```bash
 claude-provider list
@@ -101,7 +101,7 @@ claude-provider edit
 claude --provider cliproxyapi-qwen
 ```
 
-`cpf` 是 `claude-provider` 的别名。Provider 需要显式选择，不会自动故障转移。旧的 `claude --NAME` 语法、provider TUI 和 add/remove 子命令已移除；请通过编辑器增删 TOML 配置段。
+`cpf` 是 `claude-provider` 的别名。Claude 默认使用 `magpie`，其他 provider 必须显式选择，不会自动故障转移。provider TUI 和 add/remove 子命令已移除；请通过编辑器增删 TOML 配置段。
 
 - 使用 `token_var` 指定已导出的凭证变量名，不支持内联 `key` 字段。
 - URL、模型和额外参数值支持 `$VAR` 与 `${VAR}` 展开，不执行 shell 命令。额外参数仅限 Python 工具允许的 Claude 调优变量，展开后的空格保持为普通数据。

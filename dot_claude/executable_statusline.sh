@@ -8,13 +8,14 @@ input=$(cat)
 # Parse all fields in a single jq call. Use unit separator (0x1f) as delimiter:
 # a plain tab is whitespace for bash read, so two consecutive empty fields would
 # collapse and shift every later field. 0x1f never appears in these values.
-IFS=$'\x1f' read -r model_name model_id current_dir project_dir output_style <<< "$(
+IFS=$'\x1f' read -r model_name model_id current_dir project_dir output_style cc_version <<< "$(
   echo "$input" | jq -r '[
     (.model.display_name // "Claude"),
     (.model.id // ""),
     (.workspace.current_dir // ""),
     (.workspace.project_dir // ""),
-    (.output_style.name // "")
+    (.output_style.name // ""),
+    (.version // "unknown")
   ] | join("")'
 )"
 
@@ -178,7 +179,7 @@ if [[ -z "${ANTHROPIC_BASE_URL:-}" ]]; then
         http_code=$(curl -s --max-time 5 -w "%{http_code}" -o "$USAGE_CACHE.tmp" \
           -H "Authorization: Bearer $token" \
           -H "anthropic-beta: oauth-2025-04-20" \
-          -H "User-Agent: claude-code/2.1.69" \
+          -H "User-Agent: claude-code/$cc_version" \
           "https://api.anthropic.com/api/oauth/usage" 2>/dev/null)
 
         # Only update cache if request succeeded (200) or partially failed (429 = keep old cache)

@@ -130,23 +130,23 @@ else
 fi
 
 # ==========================================
-# 7. Node.js via fnm
+# 7. Node.js via mise
 # ==========================================
-print_header "🟢 Node.js (fnm)"
-if ! command -v fnm >/dev/null 2>&1; then
-  print_error "fnm not found — ensure Brewfile was applied"
+print_header "🟢 Node.js (mise)"
+if ! command -v mise >/dev/null 2>&1; then
+  print_error "mise not found — ensure Brewfile was applied"
   exit 1
 fi
 
-eval "$(fnm env --use-on-cd --version-file-strategy=recursive --resolve-engines --corepack-enabled --shell zsh)"
+eval "$(mise activate zsh --shims)"
 
 print_step "Installing Node.js LTS..."
-fnm install --lts
-fnm default lts-latest
+mise use -g node@lts
 print_success "Node.js $(node -v) ready"
 
 print_step "Enabling pnpm via Corepack..."
 corepack enable pnpm
+mise reshim
 print_success "pnpm $(pnpm -v) enabled"
 
 # ==========================================

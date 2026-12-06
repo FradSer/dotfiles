@@ -112,7 +112,7 @@ class ProviderTests(unittest.TestCase):
                 '1')
 
     def test_providers_never_set_auto_compact_window(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         self.assertNotIn('CLAUDE_CODE_AUTO_COMPACT_WINDOW', config.read_text())
         for name, fields in provider.load(config).items():
             with self.subTest(provider=name):
@@ -124,7 +124,7 @@ class ProviderTests(unittest.TestCase):
             provider.assignments(fields)
 
     def test_provider_flags_have_one_value_each(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         for name, fields in provider.load(config).items():
             names = [flag.partition('=')[0] for flag in provider.assignments(fields)]
             with self.subTest(provider=name):
@@ -181,7 +181,7 @@ class ProviderTests(unittest.TestCase):
             self.assertNotIn('_CLAUDE_PROVIDER_NAMES+=', text)
 
     def test_goal_evaluator_model_is_separate_from_main_models(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         fields = provider.load(config)['hy4-dev']
         with unittest.mock.patch.dict(os.environ, {'MAGPIE_API_KEY': 'secret'}, clear=True):
             child = provider.environment(fields)
@@ -192,7 +192,7 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(child['ANTHROPIC_DEFAULT_FABLE_MODEL'], 'hunyuan-eval/hy4-dev[1m]')
 
     def test_writing_provider_avoids_antigravity_system_prompt_refusal(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         fields = provider.load(config)['magpie-writing']
         with unittest.mock.patch.dict(os.environ, {'MAGPIE_API_KEY': 'secret'}, clear=True):
             child = provider.environment(fields)
@@ -203,7 +203,7 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(child['ANTHROPIC_SMALL_FAST_MODEL'], 'antigravity/gemini-3.5-flash-lite')
 
     def test_retired_proxy_models_use_live_gateway_models(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         providers = provider.load(config)
         expected = {
             'cliproxyapi-glm': ('http://10.10.0.195:3425', 'bailian/ZHIPU/GLM-5.3-Flash[1m]',
@@ -229,14 +229,14 @@ class ProviderTests(unittest.TestCase):
                 self.assertNotIn(model, ('minimax-m3', 'muse-spark-1.3-contributor'))
 
     def test_every_provider_disables_nonessential_traffic(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         for name, fields in provider.load(config).items():
             with self.subTest(provider=name):
                 self.assertIn('CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1',
                               provider.assignments(fields))
 
     def test_magpie_gateway_providers_cover_distinct_capabilities(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         providers = provider.load(config)
         small = 'antigravity/gemini-3.5-flash-lite'
         expected = {
@@ -268,7 +268,7 @@ class ProviderTests(unittest.TestCase):
             self.assertFalse(model.startswith(('antigravity/claude-', 'antigravity/gemini-')), model)
 
     def test_tier_provider_maps_four_gateway_groups(self):
-        config = ROOT / 'dot_config/zsh/dot_claude-providers.toml'
+        config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         fields = provider.load(config)['magpie']
         with unittest.mock.patch.dict(os.environ, {'MAGPIE_API_KEY': 'secret'}, clear=True):
             child = provider.environment(fields)

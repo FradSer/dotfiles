@@ -8,6 +8,10 @@ Apply these defaults where project rules do not specify otherwise, subject to hi
 - Ask only when missing information materially affects correctness. Continue independent work while blocked.
 - Check targets and effects before acting. Obtain explicit authorization for destructive operations, production writes, external publication, or history rewriting. Keep credentials in approved secret stores and use sanitized data in code, logs, and fixtures.
 
+## Delegation
+
+- Delegate separable, non-trivial work to subagents: independent research, parallelizable tasks with clear acceptance criteria, or work that benefits from isolation. Keep small, localized edits in the main session. State scope, acceptance criteria, dependencies, and checks in each assignment.
+
 ## Keep It Simple
 
 - Prefer modifying existing code, tests, and documentation over creating parallel versions. Remove obsolete or duplicate content; add items only for a distinct need.

@@ -8,7 +8,7 @@
 # --- Core Runtimes ---
 brew "go"            # Go
 brew "rust"          # Rust (Cargo)
-brew "fnm"           # Fast Node Manager
+brew "mise"          # Tool manager (Node.js via shims)
 
 # --- CLI Productivity ---
 brew "git"           # Version control
