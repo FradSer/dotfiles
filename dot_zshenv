@@ -1,10 +1,8 @@
 # Shell Environment (ALL shells: interactive, non-interactive, login, scripts)
 # Keep minimal — universal variables and the PATH entries every shell needs. No output.
 
-# EDITOR: interactive shells set it in rc.d/20-settings.zsh. Every other shell
-# (scripts, ssh host commands, launchd jobs) cannot open a GUI app, so it gets
-# a terminal editor.
-[[ -o interactive ]] || export EDITOR="${EDITOR:-vim}"
+# EDITOR: every shell defaults to a terminal editor unless one is inherited.
+export EDITOR="${EDITOR:-vim}"
 export LANG="${LANG:-en_US.UTF-8}"
 export COLORTERM="truecolor"
 

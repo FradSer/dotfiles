@@ -80,7 +80,7 @@ chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并�
 ### 命令与快捷键
 
 - `reload` 替换当前 shell，并保留登录模式；不会保留 shell 本地状态或任务记录。不要反复 source `.zshrc`。
-- `esecret` 打开本机 secrets 文件。未继承其他设置时，`EDITOR` 在交互 shell 中默认为 `cot`，在其它 shell 中默认为 `vim`。交互 shell 还会把 `GIT_EDITOR` 设为 `cot -w`（已继承时保留），让 git 等待文档关闭。Brewfile 不安装 CotEditor，请单独安装或选择其他编辑器。
+- `esecret` 打开本机 secrets 文件。未继承其他设置时，`EDITOR` 在所有 shell 中默认为 `vim`；dotfiles 不覆盖 `GIT_EDITOR`。
 - Ctrl-R 搜索历史；Ctrl-T 选择文件；Alt-C 通过 fzf 选择目录。
 - Esc-Esc 切换 sudo 前缀；Ctrl-O 复制命令缓冲区，为空时复制时间戳；Ctrl-X Ctrl-E 使用 Zsh 标准命令行编辑器。
 - `fif` 搜索文件内容。`fgb` 切换本地分支；选择远程分支时，以 detached HEAD 模式检出准确的远程引用。

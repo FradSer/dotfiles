@@ -80,7 +80,7 @@ Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file;
 ### Commands and keys
 
 - `reload` replaces the shell while preserving login mode. It does not retain shell-local state or job bookkeeping; avoid repeatedly sourcing `.zshrc`.
-- `esecret` opens the local secrets file. `EDITOR` defaults to `cot` in interactive shells and to `vim` in every other shell, unless inherited. Interactive shells also set `GIT_EDITOR` to `cot -w` unless inherited, so git waits for the document to close. CotEditor is not installed by the Brewfile; install it separately or choose another editor.
+- `esecret` opens the local secrets file. `EDITOR` defaults to `vim` in every shell unless inherited; the dotfiles do not override `GIT_EDITOR`.
 - Ctrl-R searches history; Ctrl-T selects files; Alt-C selects directories through fzf.
 - Esc-Esc toggles the sudo prefix; Ctrl-O copies the command buffer, or a timestamp when empty; Ctrl-X Ctrl-E uses Zsh's standard command-line editor.
 - `fif` searches file contents. `fgb` switches local branches; a remote selection checks out the exact remote ref in detached HEAD mode.

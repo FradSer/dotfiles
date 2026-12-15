@@ -52,9 +52,3 @@ Feature: Safe interactive shell utilities
     Given a commit message containing deadbee and shell syntax
     When fgl previews and opens that commit
     Then both actions show only its full hash without executing message text
-
-  Scenario: Default directory for CotEditor
-    When cot is invoked without arguments
-    Then it opens the current directory
-    When cot is invoked with target paths
-    Then it forwards those paths without modification

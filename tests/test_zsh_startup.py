@@ -104,13 +104,13 @@ class StartupTests(unittest.TestCase):
         result = self.shell(f'source {ROOT}/dot_zshrc; print -r -- "$ORDER"')
         self.assertEqual(result.stdout.strip().split(":")[-1], ".zshrc.local")
 
-    def test_editor_defaults_follow_shell_mode(self):
-        # A non-interactive shell reads only the universal environment; the
-        # interactive settings module is loaded by .zshrc.
+    def test_editor_defaults_to_terminal_editor(self):
+        # The universal environment provides the default for every shell;
+        # the interactive settings module does not override it.
         universal = f'source {ROOT}/dot_zshenv; print -r -- "$EDITOR|$GIT_EDITOR"'
         interactive = f'source {ROOT}/dot_zshenv; source {RC}/20-settings.zsh; print -r -- "$EDITOR|$GIT_EDITOR"'
         self.assertEqual(self.shell(universal).stdout, "vim|\n")
-        self.assertEqual(self.shell(interactive, "-i").stdout, "cot|cot -w\n")
+        self.assertEqual(self.shell(interactive, "-i").stdout, "vim|\n")
 
     def test_inherited_editor_is_preserved(self):
         self.env["EDITOR"] = "custom-editor --wait"

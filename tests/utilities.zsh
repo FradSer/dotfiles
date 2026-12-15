@@ -142,23 +142,6 @@ widgets_case() {
   _copybuffer
   [[ ! -e "$WORK/scheduled" && $(< "$WORK/zle") == *'-N edit-command-line'* && $(< "$WORK/bindkey") == *'^X^E edit-command-line'* ]]
 }
-cot_case() {
-  local bindir="$WORK/bin"
-  command mkdir -p "$bindir"
-  cat << EOF > "$bindir/cot"
-#!/bin/sh
-printf '%s\n' "\$@" > "$WORK/cot-args"
-EOF
-  command chmod +x "$bindir/cot"
-  local original_path=$PATH
-  PATH="$bindir:$PATH"
-  cot
-  local default_args=$(< "$WORK/cot-args")
-  cot file1 'dir with space'
-  local explicit_args=$(< "$WORK/cot-args")
-  PATH=$original_path
-  [[ $default_args == '.' && $explicit_args == $'file1\ndir with space' ]]
-}
 check copypath_case
 check copypath_failure_case
 check take_case
@@ -170,5 +153,4 @@ check fgl_case
 check fkill_case
 check sudo_case
 check widgets_case
-check cot_case
 (( failures == 0 ))

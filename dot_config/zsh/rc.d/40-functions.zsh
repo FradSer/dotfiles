@@ -68,16 +68,6 @@ quick-look() {
   qlmanage -p "$@" &>/dev/null
 }
 
-# cot: open current directory by default, or open specified paths
-unalias cot 2>/dev/null || true
-cot() {
-  if (( $# == 0 )); then
-    command cot .
-  else
-    command cot "$@"
-  fi
-}
-
 # rmdsstore: clean .DS_Store files recursively
 rmdsstore() {
   find "${1:-.}" -name '.DS_Store' -print -delete
