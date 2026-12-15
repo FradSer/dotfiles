@@ -30,7 +30,7 @@ The bootstrap script:
 3. Initializes and applies the dotfiles, creates an empty local secrets file if needed, and creates the development workspace.
 4. Sets global Git identity and ignores, configures pinentry-mac, and restarts gpg-agent.
 5. Sets up Node.js LTS with mise (shims mode) and pnpm through Corepack; installs Bun and uv when missing.
-6. Attempts to install amp, opencode, Claude Code, Gemini CLI, and Codex. These agent installation failures are treated as optional; check the output rather than assuming every CLI was installed.
+6. Attempts to install amp, opencode, pi, Claude Code, Gemini CLI, and Codex from their official installers, not Homebrew. These agent installation failures are treated as optional; check the output rather than assuming every CLI was installed.
 
 The Brewfile includes Go, Rust, mise, Python, shell plugins, Git tools, and GUI apps including Ghostty, Cursor, and Zed. Qwen has a shell wrapper but no bootstrap installation step. Authentication for AI tools is separate from installation. Open a new terminal when setup finishes.
 
@@ -79,7 +79,7 @@ Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file;
 ### Commands and keys
 
 - `reload` replaces the shell while preserving login mode. It does not retain shell-local state or job bookkeeping; avoid repeatedly sourcing `.zshrc`.
-- `esecret` opens the local secrets file. `EDITOR` defaults to `cot` unless inherited. CotEditor is not installed by the Brewfile; install it separately or choose another editor. GUI editors need a wait option for command-line editing.
+- `esecret` opens the local secrets file. `EDITOR` defaults to `cot` in interactive shells and to `vim` in every other shell, unless inherited. Interactive shells also set `GIT_EDITOR` to `cot -w` unless inherited, so git waits for the document to close. CotEditor is not installed by the Brewfile; install it separately or choose another editor.
 - Ctrl-R searches history; Ctrl-T selects files; Alt-C selects directories through fzf.
 - Esc-Esc toggles the sudo prefix; Ctrl-O copies the command buffer, or a timestamp when empty; Ctrl-X Ctrl-E uses Zsh's standard command-line editor.
 - `fif` searches file contents. `fgb` switches local branches; a remote selection checks out the exact remote ref in detached HEAD mode.
@@ -90,7 +90,7 @@ Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file;
 
 Claude runs through the Python helper with the `magpie` provider and `--dangerously-skip-permissions` by default. Explicit `--NAME`, `--provider NAME`, `--yolo`, or `--dangerously-skip-permissions` keeps the same bypass; any named provider replaces `magpie`. Claude's managed settings also set `defaultMode` to `bypassPermissions`; review [dot_claude/settings.json](dot_claude/settings.json) before applying them.
 
-Codex, Gemini, and Qwen recognize `--yolo` only as the first argument. Claude recognizes a contiguous leading prefix of `--provider NAME`, `--NAME`, `--yolo`, and `--dangerously-skip-permissions`; the first native argument ends wrapper parsing. Thus `claude --system-prompt --yolo` passes the literal prompt value. A leading `--` is also accepted as a wrapper argument; explicit bypass flags are not duplicated.
+Codex, Gemini, and Qwen recognize `--yolo` only as the first argument. Claude consumes wrapper options only in a leading prefix: `--yolo`, `--dangerously-skip-permissions`, and one `--provider NAME` in any order, plus the `--NAME` provider shorthand as the first argument or right after a leading bypass flag. The first native argument ends wrapper parsing, so `claude --system-prompt --yolo` passes the literal prompt value and `claude -- --provider test` passes both verbatim. Explicit bypass flags are not duplicated.
 
 Claude's provider selection and management require Python 3.11+ with `tomllib`, supplied by the Brewfile. Native-first calls do not require a valid provider file; `--version` and `--help` remain transparent. If the helper is missing, the wrapper falls back to native Claude.
 

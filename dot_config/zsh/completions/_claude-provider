@@ -4,7 +4,7 @@
 # Autoloaded by compinit via fpath.
 
 local -a provider_names
-provider_names=("${(@f)$( _claude_providers_load && print -rl -- "${_CLAUDE_PROVIDER_NAMES[@]}" )}")
+provider_names=("${(@f)$(_claude_provider_names)}")
 
 local -a commands providers
 local name

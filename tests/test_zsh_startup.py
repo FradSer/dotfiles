@@ -15,8 +15,8 @@ class StartupTests(unittest.TestCase):
         self.home = Path(self.temp.name)
         self.env = {"HOME": str(self.home), "PATH": "/usr/bin:/bin", "TERM": "dumb"}
 
-    def shell(self, code):
-        return subprocess.run(["/bin/zsh", "-f", "-c", code], env=self.env,
+    def shell(self, code, *flags):
+        return subprocess.run(["/bin/zsh", "-f", *flags, "-c", code], env=self.env,
                               text=True, capture_output=True)
 
     def test_full_interactive_startup(self):
@@ -104,14 +104,25 @@ class StartupTests(unittest.TestCase):
         result = self.shell(f'source {ROOT}/dot_zshrc; print -r -- "$ORDER"')
         self.assertEqual(result.stdout.strip().split(":")[-1], ".zshrc.local")
 
-    def test_editor_consistency(self):
-        result = self.shell(f'source {ROOT}/dot_zshenv; before=$EDITOR; source {RC}/20-settings.zsh; [[ $before == $EDITOR ]]')
-        self.assertEqual(result.returncode, 0)
+    def test_editor_defaults_follow_shell_mode(self):
+        # A non-interactive shell reads only the universal environment; the
+        # interactive settings module is loaded by .zshrc.
+        universal = f'source {ROOT}/dot_zshenv; print -r -- "$EDITOR|$GIT_EDITOR"'
+        interactive = f'source {ROOT}/dot_zshenv; source {RC}/20-settings.zsh; print -r -- "$EDITOR|$GIT_EDITOR"'
+        self.assertEqual(self.shell(universal).stdout, "vim|\n")
+        self.assertEqual(self.shell(interactive, "-i").stdout, "cot|cot -w\n")
 
     def test_inherited_editor_is_preserved(self):
         self.env["EDITOR"] = "custom-editor --wait"
-        result = self.shell(f'source {ROOT}/dot_zshenv; source {RC}/20-settings.zsh; print -r -- "$EDITOR"')
-        self.assertEqual(result.stdout, "custom-editor --wait\n")
+        universal = f'source {ROOT}/dot_zshenv; print -r -- "$EDITOR"'
+        interactive = f'source {ROOT}/dot_zshenv; source {RC}/20-settings.zsh; print -r -- "$EDITOR"'
+        self.assertEqual(self.shell(universal).stdout, "custom-editor --wait\n")
+        self.assertEqual(self.shell(interactive, "-i").stdout, "custom-editor --wait\n")
+
+    def test_inherited_git_editor_is_preserved(self):
+        self.env["GIT_EDITOR"] = "custom-editor --wait"
+        code = f'source {ROOT}/dot_zshenv; source {RC}/20-settings.zsh; print -r -- "$GIT_EDITOR"'
+        self.assertEqual(self.shell(code, "-i").stdout, "custom-editor --wait\n")
 
     def test_universal_environment_adds_tool_paths_once(self):
         (self.home / ".local/bin").mkdir(parents=True)

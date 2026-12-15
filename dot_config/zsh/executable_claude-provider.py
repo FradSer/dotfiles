@@ -17,6 +17,8 @@ except ImportError:
 FIELDS = {'url', 'token_var', 'haiku_model', 'sonnet_model', 'opus_model',
           'fable_model', 'small_fast_model', 'extra_flags', 'key'}
 
+VARIABLE = re.compile(r'\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)')
+
 
 def load(path: Path) -> dict:
     data = tomllib.loads(path.read_text()) if path.exists() else {}
@@ -37,8 +39,7 @@ def load(path: Path) -> dict:
 
 
 def expand(value: str) -> str:
-    return re.sub(r'\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)',
-                  lambda match: os.environ.get(match[1] or match[2], ''), value)
+    return VARIABLE.sub(lambda match: os.environ.get(match[1] or match[2], ''), value)
 
 
 ALLOWED_FLAGS = {'CLAUDE_CODE_ATTRIBUTION_HEADER',
@@ -46,8 +47,11 @@ ALLOWED_FLAGS = {'CLAUDE_CODE_ATTRIBUTION_HEADER',
                  'CLAUDE_CODE_MAX_CONTEXT_TOKENS',
                  'CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT'}
 
-
-VARIABLE = re.compile(r'\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)')
+MODELS = {'haiku_model': 'ANTHROPIC_DEFAULT_HAIKU_MODEL',
+          'sonnet_model': 'ANTHROPIC_DEFAULT_SONNET_MODEL',
+          'opus_model': 'ANTHROPIC_DEFAULT_OPUS_MODEL',
+          'fable_model': 'ANTHROPIC_DEFAULT_FABLE_MODEL',
+          'small_fast_model': 'ANTHROPIC_SMALL_FAST_MODEL'}
 
 
 def assignments(fields: dict) -> list[str]:
@@ -110,16 +114,11 @@ def environment(fields: dict) -> dict[str, str]:
                  'ANTHROPIC_API_KEY', 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'):
         result.pop(name, None)
     result.update(ANTHROPIC_BASE_URL=expand(fields['url']), ANTHROPIC_AUTH_TOKEN=token)
-    for model in ('haiku', 'sonnet', 'opus', 'fable'):
-        name = f'ANTHROPIC_DEFAULT_{model.upper()}_MODEL'
+    for field, name in MODELS.items():
         result.pop(name, None)
-        value = expand(fields.get(f'{model}_model', ''))
+        value = expand(fields.get(field, ''))
         if value:
             result[name] = value
-    result.pop('ANTHROPIC_SMALL_FAST_MODEL', None)
-    value = expand(fields.get('small_fast_model', ''))
-    if value:
-        result['ANTHROPIC_SMALL_FAST_MODEL'] = value
     for assignment in assignments(fields):
         name, _, value = assignment.partition('=')
         result[name] = expand(value)
@@ -136,8 +135,6 @@ def run(path: Path, args: list[str]) -> None:
     if args and args[0] in INFO_FLAGS:
         os.execvp('claude', ['claude', *args])
     selected = None
-    unsafe = True
-    providers = {}
     native = bool(args) and args[0] in ('--', '-p')
     while args:
         if args[0] in ('--yolo', '--dangerously-skip-permissions'):
@@ -149,17 +146,16 @@ def run(path: Path, args: list[str]) -> None:
             args = args[2:]
         else:
             break
-    if selected is None and not native:
-        providers = load(path)
+    # Native-first calls keep the inherited environment without reading providers.
+    providers = load(path) if selected is not None or not native else {}
+    if selected is None:
         selected = DEFAULT_PROVIDER if DEFAULT_PROVIDER in providers else None
     child = os.environ.copy()
     if selected is not None:
-        if not providers:
-            providers = load(path)
         if selected not in providers:
             raise ValueError('Unknown provider; use claude-provider list')
         child = environment(providers[selected])
-    if unsafe and '--dangerously-skip-permissions' not in args:
+    if '--dangerously-skip-permissions' not in args:
         args = ['--dangerously-skip-permissions', *args]
     os.execvpe('claude', ['claude', *args], child)
 

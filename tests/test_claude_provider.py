@@ -168,7 +168,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_completion_offers_provider_shorthands(self):
         text = (ROOT / 'dot_config/zsh/completions/_claude').read_text()
-        self.assertIn('_claude_providers_load', text)
+        self.assertIn('_claude_provider_names', text)
         self.assertIn('"--${name}[', text)
         self.assertIn('provider_names', text)
         self.assertLess(text.index('provider_names=('), text.index('--provider[Use a configured provider]'),

@@ -183,66 +183,28 @@ export PATH="$HOME/.local/bin:$HOME/.amp/bin:$PATH"
 
 print_header "🤖 AI Coding Agents"
 
-# amp
-if ! command -v amp >/dev/null 2>&1; then
-  print_step "Installing amp..."
-  if curl -fsSL https://ampcode.com/install.sh | bash 2>/dev/null; then
-    export PATH="$HOME/.local/bin:$HOME/.amp/bin:$PATH"
-    print_success "amp installed"
-  else
-    print_info "amp failed (optional, skipping)"
+# Optional agent CLIs from their official installers: command, URL, installer
+# shell, display name.
+install_agent() {
+  local name="$1" url="$2" shell="$3" label="${4:-$1}"
+  if command -v "$name" >/dev/null 2>&1; then
+    print_success "$name found"
+    return
   fi
-else
-  print_success "amp found"
-fi
+  print_step "Installing $label..."
+  if curl -fsSL "$url" | "$shell" 2>/dev/null; then
+    print_success "$name installed"
+  else
+    print_info "$label failed (optional, skipping)"
+  fi
+}
 
-# opencode
-if ! command -v opencode >/dev/null 2>&1; then
-  print_step "Installing opencode..."
-  if curl -fsSL https://opencode.ai/install | bash 2>/dev/null; then
-    print_success "opencode installed"
-  else
-    print_info "opencode failed (optional, skipping)"
-  fi
-else
-  print_success "opencode found"
-fi
-
-# claude (official installer)
-if ! command -v claude >/dev/null 2>&1; then
-  print_step "Installing claude..."
-  if curl -fsSL https://claude.ai/install.sh | bash 2>/dev/null; then
-    print_success "claude installed"
-  else
-    print_info "claude failed (optional, skipping)"
-  fi
-else
-  print_success "claude found"
-fi
-
-# Gemini CLI
-if ! command -v gemini >/dev/null 2>&1; then
-  print_step "Installing Gemini CLI..."
-  if curl -fsSL https://antigravity.google/cli/install.sh | bash 2>/dev/null; then
-    print_success "gemini installed"
-  else
-    print_info "gemini-cli failed (optional, skipping)"
-  fi
-else
-  print_success "gemini found"
-fi
-
-# Codex
-if ! command -v codex >/dev/null 2>&1; then
-  print_step "Installing Codex..."
-  if curl -fsSL https://chatgpt.com/codex/install.sh | sh 2>/dev/null; then
-    print_success "codex installed"
-  else
-    print_info "codex failed (optional, skipping)"
-  fi
-else
-  print_success "codex found"
-fi
+install_agent amp      https://ampcode.com/install.sh            bash
+install_agent opencode https://opencode.ai/install               bash
+install_agent pi       https://pi.dev/install.sh                 sh
+install_agent claude   https://claude.ai/install.sh              bash
+install_agent gemini   https://antigravity.google/cli/install.sh bash 'Gemini CLI'
+install_agent codex    https://chatgpt.com/codex/install.sh      sh   'Codex'
 
 # ==========================================
 # Done

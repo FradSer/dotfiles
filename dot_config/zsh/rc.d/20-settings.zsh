@@ -1,9 +1,9 @@
 # --- Identity & Profile ---
 export GITHUB_USERNAME="FradSer"
 
-# GUI editor for interactive shells. .zshenv only sets a terminal editor, which
-# scripts and non-interactive shells need because they cannot open a GUI app.
-export EDITOR=cot
+# GUI editor for interactive shells; .zshenv only defaults the shells that
+# cannot open a GUI app to a terminal editor.
+export EDITOR="${EDITOR:-cot}"
 # cot returns as soon as the document opens, so git needs -w to wait for it.
 export GIT_EDITOR="${GIT_EDITOR:-cot -w}"
 

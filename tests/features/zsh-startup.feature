@@ -52,10 +52,12 @@ Feature: Predictable interactive shell startup
     And Homebrew is on PATH exactly once when it is installed
     And loading it twice adds no duplicates
 
-  Scenario: Interactive editor is consistent with the universal default
+  Scenario: Editor defaults follow the shell mode
+    Given no inherited editor
     When universal and interactive settings load
-    Then the editor does not change between shell modes
-    And an inherited editor preference is preserved
+    Then a non-interactive shell defaults to a terminal editor
+    And an interactive shell defaults to the GUI editor and makes git wait for it
+    And an inherited editor preference is preserved in both modes
 
   Scenario: The secret editor accepts editor arguments
     Given EDITOR specifies an executable and a wait argument

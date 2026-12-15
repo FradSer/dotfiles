@@ -20,7 +20,7 @@ options=(
   "--dangerously-skip-permissions[Skip permission prompts]"
 )
 if (( wrapper_prefix )); then
-  provider_names=("${(@f)$( _claude_providers_load && print -rl -- "${_CLAUDE_PROVIDER_NAMES[@]}" )}")
+  provider_names=("${(@f)$(_claude_provider_names)}")
   for name in "${provider_names[@]}"; do
     [[ -n "$name" ]] && options+=("--${name}[Use provider ${name}]")
   done
@@ -48,7 +48,7 @@ _arguments -s -S -C \
 
 case $state in
   provider)
-    provider_names=("${(@f)$( _claude_providers_load && print -rl -- "${_CLAUDE_PROVIDER_NAMES[@]}" )}")
+    provider_names=("${(@f)$(_claude_provider_names)}")
     _describe 'provider' provider_names
     ;;
   subcmd) _describe -t commands 'command' subcommands ;;

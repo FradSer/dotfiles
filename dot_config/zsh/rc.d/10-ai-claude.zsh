@@ -26,6 +26,10 @@ _claude_providers_load() {
 
 _claude_provider_get() { print -r -- "${_CLAUDE_PROVIDERS[${1}::${2}]-}" }
 
+# Provider names for completion functions, loaded in a subshell so the
+# caller's cache is untouched.
+_claude_provider_names() { _claude_providers_load && print -rl -- "${_CLAUDE_PROVIDER_NAMES[@]}" }
+
 # Resolve --NAME shorthand against the provider file. claude() runs in a
 # subshell, so reloading the cache here cannot mutate the caller's globals.
 _claude_provider_is_name() {
@@ -39,50 +43,23 @@ _claude_provider_is_name() {
 
 claude() (
   trap '[[ ! -t 1 ]] || printf "\e[>0u"' EXIT
-  case "${1-}" in
-    --dangerously-skip-permissions)
-      if [[ "${2-}" == --?* ]] && _claude_provider_is_name "$2"; then
-        local name="${2#--}"
-        shift 2
-        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" \
-          --provider "$name" "$@"
-      else
-        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
-      fi
-      ;;
-    --yolo)
-      if [[ "${2-}" == --?* ]] && _claude_provider_is_name "$2"; then
-        local name="${2#--}"
-        shift 2
-        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" \
-          --provider "$name" "$@"
-      else
-        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
-      fi
-      ;;
-    --provider) command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@" ;;
-    --?*)
-      if [[ -f "$CLAUDE_PROVIDER_TOOL" ]]; then
-        local name="${1#--}"
-        if _claude_provider_is_name "$1"; then
-          shift
-          command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" \
-            --provider "$name" "$@"
-        else
-          command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
-        fi
-      else
-        command claude "$@"
-      fi
-      ;;
-    *)
-      if [[ -f "$CLAUDE_PROVIDER_TOOL" ]]; then
-        command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "$@"
-      else
-        command claude "$@"
-      fi
-      ;;
-  esac
+  local -a args=("$@")
+  # The helper consumes a leading prefix of --yolo,
+  # --dangerously-skip-permissions and --provider NAME on its own. Only the
+  # --NAME shorthand is resolved here: as the first argument, or right after a
+  # leading bypass flag.
+  local -i index=1
+  [[ "${args[index]-}" == (--yolo|--dangerously-skip-permissions) ]] && (( index++ ))
+  if [[ "${args[index]-}" == --?* ]] && _claude_provider_is_name "${args[index]}"; then
+    args=("${(@)args[1,index-1]}" --provider "${args[index]#--}" "${(@)args[index+1,-1]}")
+  fi
+  # Native-first calls fall back to the real claude when the helper is missing;
+  # a leading wrapper option always needs the helper.
+  if [[ -f "$CLAUDE_PROVIDER_TOOL" || "${args[1]-}" == (--yolo|--dangerously-skip-permissions|--provider) ]]; then
+    command python3 "$CLAUDE_PROVIDER_TOOL" run "$CLAUDE_PROVIDERS_FILE" "${args[@]}"
+  else
+    command claude "${args[@]}"
+  fi
 )
 
 claude-provider() {

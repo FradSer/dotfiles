@@ -30,7 +30,7 @@ zsh bootstrap.sh
 3. 初始化并应用 dotfiles，按需创建空的本机 secrets 文件，并创建开发工作目录。
 4. 设置全局 Git 身份与忽略规则，配置 pinentry-mac，并重启 gpg-agent。
 5. 通过 mise（shims 模式）配置 Node.js LTS，通过 Corepack 启用 pnpm；在缺失时安装 Bun 和 uv。
-6. 尝试安装 amp、opencode、Claude Code、Gemini CLI 和 Codex。这些代理工具的安装失败不会阻止后续步骤，请检查输出，不要假定所有 CLI 都已安装。
+6. 尝试用官方安装器（而不是 Homebrew）安装 amp、opencode、pi、Claude Code、Gemini CLI 和 Codex。这些代理工具的安装失败不会阻止后续步骤，请检查输出，不要假定所有 CLI 都已安装。
 
 Brewfile 包含 Go、Rust、mise、Python、shell 插件、Git 工具，以及 Ghostty、Cursor、Zed 等 GUI 应用。Qwen 有 shell 包装函数，但没有引导安装步骤。AI 工具的认证需另行完成。安装结束后请打开新终端。
 
@@ -79,7 +79,7 @@ chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并�
 ### 命令与快捷键
 
 - `reload` 替换当前 shell，并保留登录模式；不会保留 shell 本地状态或任务记录。不要反复 source `.zshrc`。
-- `esecret` 打开本机 secrets 文件。未继承其他设置时，`EDITOR` 默认为 `cot`。Brewfile 不安装 CotEditor，请单独安装或选择其他编辑器。GUI 编辑器用于命令行编辑时需要等待参数。
+- `esecret` 打开本机 secrets 文件。未继承其他设置时，`EDITOR` 在交互 shell 中默认为 `cot`，在其它 shell 中默认为 `vim`。交互 shell 还会把 `GIT_EDITOR` 设为 `cot -w`（已继承时保留），让 git 等待文档关闭。Brewfile 不安装 CotEditor，请单独安装或选择其他编辑器。
 - Ctrl-R 搜索历史；Ctrl-T 选择文件；Alt-C 通过 fzf 选择目录。
 - Esc-Esc 切换 sudo 前缀；Ctrl-O 复制命令缓冲区，为空时复制时间戳；Ctrl-X Ctrl-E 使用 Zsh 标准命令行编辑器。
 - `fif` 搜索文件内容。`fgb` 切换本地分支；选择远程分支时，以 detached HEAD 模式检出准确的远程引用。
@@ -90,7 +90,7 @@ chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并�
 
 Claude 默认通过 Python 工具使用 `magpie` provider 和 `--dangerously-skip-permissions`。显式传入 `--NAME`、`--provider NAME`、`--yolo` 或 `--dangerously-skip-permissions` 时仍保持绕过权限；指定的 provider 会替换 `magpie`。托管 Claude 设置的 `defaultMode` 也设为 `bypassPermissions`；应用前请检查 [dot_claude/settings.json](dot_claude/settings.json)。
 
-Codex、Gemini 和 Qwen 只识别第一个参数位置的 `--yolo`。Claude 识别命令开头连续的 `--provider NAME`、`--NAME`、`--yolo` 和 `--dangerously-skip-permissions`，遇到第一个原生参数后停止解析包装选项。因此，`claude --system-prompt --yolo` 会原样传递提示词值。前置 `--` 也属于包装参数；显式绕过参数不会重复添加。
+Codex、Gemini 和 Qwen 只识别第一个参数位置的 `--yolo`。Claude 只在命令开头解析包装选项：`--yolo`、`--dangerously-skip-permissions` 和一个 `--provider NAME` 可按任意顺序排列；`--NAME` provider 简写只识别第一个参数位置，或紧跟在开头的绕过参数之后。遇到第一个原生参数后停止解析包装选项，因此 `claude --system-prompt --yolo` 会原样传递提示词值，`claude -- --provider test` 会原样传递两个参数。显式绕过参数不会重复添加。
 
 Claude 的 provider 选择与管理需要带有 `tomllib` 的 Python 3.11+，由 Brewfile 提供。以原生参数开头的调用不需要有效的 provider 文件；`--version` 和 `--help` 保持原生行为。如果工具缺失，包装函数退回原生 Claude。
 

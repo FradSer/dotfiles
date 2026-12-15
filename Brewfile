@@ -4,6 +4,8 @@
 # Install Homebrew:
 # /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 # ==========================================
+# AI coding CLIs (amp, claude, codex, gemini, opencode, pi) are installed by
+# bootstrap.sh from their official installers; do not add them here.
 
 # --- Core Runtimes ---
 brew "go"            # Go
