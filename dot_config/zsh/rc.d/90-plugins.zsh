@@ -16,7 +16,8 @@ _zsh_autosuggest_strategy_histcomp() {
 typeset -ga ZSH_AUTOSUGGEST_STRATEGY=(histcomp)
 
 # fzf-tab must load after compinit but before plugins that wrap widgets
-# (autosuggestions, autopair); syntax highlighting stays last.
+# (autosuggestions, autopair); syntax highlighting comes after those, and
+# history-substring-search last, as its README requires.
 () {
   [[ -n "$_BREW_PREFIX" ]] || return 0
   local plugin
@@ -25,8 +26,8 @@ typeset -ga ZSH_AUTOSUGGEST_STRATEGY=(histcomp)
     share/zsh-autosuggestions/zsh-autosuggestions.zsh \
     share/zsh-autopair/autopair.zsh \
     share/zsh-you-should-use/you-should-use.plugin.zsh \
-    share/zsh-history-substring-search/zsh-history-substring-search.zsh \
-    share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+    share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    share/zsh-history-substring-search/zsh-history-substring-search.zsh; do
     if [[ -r "$_BREW_PREFIX/$plugin" ]]; then
       source "$_BREW_PREFIX/$plugin"
     fi

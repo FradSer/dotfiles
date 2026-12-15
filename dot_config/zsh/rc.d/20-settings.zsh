@@ -1,6 +1,12 @@
 # --- Identity & Profile ---
 export GITHUB_USERNAME="FradSer"
 
+# GUI editor for interactive shells. .zshenv only sets a terminal editor, which
+# scripts and non-interactive shells need because they cannot open a GUI app.
+export EDITOR=cot
+# cot returns as soon as the document opens, so git needs -w to wait for it.
+export GIT_EDITOR="${GIT_EDITOR:-cot -w}"
+
 # History Configuration
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=100000  # Larger than SAVEHIST so HIST_EXPIRE_DUPS_FIRST has room to work
