@@ -9,11 +9,11 @@ Feature: Claude settings have one authoritative source
     When settings are loaded
     Then both use bypassPermissions so no startup permission flag is required
 
-  Scenario: Effort level has a single effective source
-    Given the runtime effort level comes from the settings environment
+  Scenario: Effort level has no settings override
+    Given the managed and deployed settings
     When settings and provider definitions are loaded
-    Then no settings-level effortLevel overrides the environment
-    And providers do not repeat the global effort level
+    Then settings set neither effortLevel nor an effort-level environment variable
+    And providers do not repeat a global effort level
     And the deliberate per-provider exception remains
 
   Scenario: Claude project rules are managed

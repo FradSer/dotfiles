@@ -37,7 +37,7 @@ class ClaudeSettingsTests(unittest.TestCase):
             settings = json.loads(path.read_text())
             with self.subTest(path=path):
                 self.assertNotIn('effortLevel', settings)
-                self.assertEqual(settings['env']['CLAUDE_CODE_EFFORT_LEVEL'], 'max')
+                self.assertNotIn('CLAUDE_CODE_EFFORT_LEVEL', settings.get('env', {}))
                 self.assertTrue(settings.get('alwaysThinkingEnabled', True))
 
     def test_statusline_version_comes_from_input(self):

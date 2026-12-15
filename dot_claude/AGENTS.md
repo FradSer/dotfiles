@@ -1,9 +1,5 @@
 # Codex Development Guidelines
 
-## CRITICAL: Git Commits
-
-NEVER use git add/git commit via Bash. When asked to commit, ALWAYS invoke the `/git:commit` skill via the Skill tool. Do NOT run `git status`, `git diff`, or `git log` for commit purposes — the skill handles everything.
-
 ## CRITICAL: Asking the User
 
 ALWAYS use the `AskUserQuestion` tool when you need to ask the user a question. Do NOT ask questions in plain text output.
