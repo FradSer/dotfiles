@@ -33,7 +33,7 @@ The bootstrap script:
 6. Attempts to install amp, opencode, pi, Claude Code, Gemini CLI, and Codex from their official installers, not Homebrew. These agent installation failures are treated as optional; check the output rather than assuming every CLI was installed.
 7. Imports the T3 Code settings snapshot when T3 Code has already run on the Mac; otherwise it prints the command to run later.
 
-The Brewfile includes Go, Rust, mise, Python, shell plugins, Git tools, and GUI apps including Ghostty, CotEditor, and Google Chrome, plus the Google Cloud CLI. Qwen has a shell wrapper but no bootstrap installation step. Authentication for AI tools is separate from installation. Open a new terminal when setup finishes.
+The Brewfile includes Go, Rust, mise, Python, shell plugins, Git tools, and GUI apps including Ghostty and Google Chrome. Qwen has a shell wrapper but no bootstrap installation step. Authentication for AI tools is separate from installation. Open a new terminal when setup finishes.
 
 ## Managed files
 

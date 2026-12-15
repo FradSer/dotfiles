@@ -33,7 +33,7 @@ zsh bootstrap.sh
 6. 尝试用官方安装器（而不是 Homebrew）安装 amp、opencode、pi、Claude Code、Gemini CLI 和 Codex。这些代理工具的安装失败不会阻止后续步骤，请检查输出，不要假定所有 CLI 都已安装。
 7. 在 T3 Code 已运行过的 Mac 上导入 T3 Code 设置快照；否则打印稍后要执行的命令。
 
-Brewfile 包含 Go、Rust、mise、Python、shell 插件、Git 工具，以及 Ghostty、CotEditor、Google Chrome 等 GUI 应用和 Google Cloud CLI。Qwen 有 shell 包装函数，但没有引导安装步骤。AI 工具的认证需另行完成。安装结束后请打开新终端。
+Brewfile 包含 Go、Rust、mise、Python、shell 插件、Git 工具，以及 Ghostty、Google Chrome 等 GUI 应用。Qwen 有 shell 包装函数，但没有引导安装步骤。AI 工具的认证需另行完成。安装结束后请打开新终端。
 
 ## 托管文件
 

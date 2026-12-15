@@ -48,9 +48,7 @@ brew "fzf-tab"
 
 # --- Casks (GUI Apps) ---
 cask "ghostty"       # Primary Terminal
-cask "coteditor"     # GUI editor used by EDITOR, esecret and GIT_EDITOR
 cask "font-maple-mono-nf-cn" # Typography (with CN support)
 cask "google-chrome" # Browser
-cask "gcloud-cli"    # Google Cloud SDK, sourced from ~/.zshrc.local
 # Interpreted, interactive, object-oriented programming language
 brew "python"
