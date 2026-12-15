@@ -1,0 +1,683 @@
+{
+  "favorites": [
+    {
+      "provider": "pi",
+      "model": "magpie/group/smart-split"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "group/flash"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.1-terra"
+    }
+  ],
+  "providerModelPreferences": {
+    "codex": {
+      "hiddenModels": [
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-5.6-luna",
+        "gpt-5.5",
+        "gpt-6-sol",
+        "gpt-6.2-astra"
+      ],
+      "modelOrder": []
+    },
+    "pi": {
+      "hiddenModels": [
+        "google-vertex/gemini-2.5-flash",
+        "google-vertex/gemini-2.5-flash-lite",
+        "google-vertex/gemini-2.5-pro",
+        "opencode/beam-free",
+        "opencode/kimi-k2.5",
+        "opencode/kimi-k2.6",
+        "opencode/kimi-k2.7-code",
+        "opencode/longcat-2.5-free",
+        "radius/claude-sonnet-4-5",
+        "magpie/auto/beam-free",
+        "magpie/auto/tidepool-alpha-free",
+        "magpie/bailian/kimi/kimi-k3.1-pro-highspeed",
+        "magpie/bailian/MiniMax/MiniMax-M3.1-Flash",
+        "magpie/bailian/xiaomi/mimo-v2.6-pro-ultraspeed",
+        "magpie/bailian/qwen3.8-max",
+        "magpie/bailian/kimi/kimi-k3",
+        "magpie/bailian/qwen-plus",
+        "magpie/bailian/qwen-max",
+        "magpie/opencode-zen-free/beam-free",
+        "magpie/opencode-zen-free/tidepool-alpha-free",
+        "default",
+        "google-vertex/gemini-3-flash-preview",
+        "google-vertex/gemini-3.1-flash-lite",
+        "google-vertex/gemini-3.1-pro-preview",
+        "google-vertex/gemini-3.1-pro-preview-customtools",
+        "google-vertex/gemini-3.5-flash",
+        "google-vertex/gemini-3.5-flash-lite",
+        "google-vertex/gemini-3.6-flash",
+        "google-vertex/gemini-3.7-flash",
+        "google-vertex/gemini-3.8-flash",
+        "google-vertex/gemini-4-argon",
+        "google-vertex/gemini-4-carbon",
+        "google-vertex/gemini-4-hydrogen",
+        "google-vertex/gemini-4-neon",
+        "google-vertex/gemini-robotics-er-2-preview",
+        "openai-codex/gpt-5.6-luna",
+        "openai-codex/gpt-5.6-sol",
+        "openai-codex/gpt-5.6-terra",
+        "openai-codex/gpt-6-astra",
+        "openai-codex/gpt-6-luna",
+        "openai-codex/gpt-6-sol",
+        "openai-codex/gpt-6.1-sol",
+        "openai-codex/gpt-6.1-terra",
+        "openai-codex/gpt-6.2-astra",
+        "openai-codex/gpt-6.2-sol",
+        "opencode/claude-fable-5",
+        "opencode/claude-fable-5-1",
+        "opencode/claude-fable-5-2",
+        "opencode/claude-haiku-4-5",
+        "opencode/claude-haiku-5-5",
+        "opencode/claude-opus-4-5",
+        "opencode/claude-opus-4-6",
+        "opencode/claude-opus-4-7",
+        "opencode/claude-opus-4-8",
+        "opencode/claude-opus-5",
+        "opencode/claude-opus-5-5",
+        "opencode/claude-sonnet-4-5",
+        "opencode/claude-sonnet-4-6",
+        "opencode/claude-sonnet-5",
+        "opencode/claude-sonnet-5-5",
+        "opencode/qwen3.5-plus",
+        "opencode/qwen3.6-plus",
+        "opencode/qwen3.8-flash",
+        "opencode/gemini-3.5-flash",
+        "opencode/gemini-3.5-flash-lite",
+        "opencode/gemini-3.6-flash",
+        "opencode/gemini-3.7-flash",
+        "opencode/gemini-3.8-flash",
+        "opencode/gemini-4-argon",
+        "opencode/gemini-4-carbon",
+        "opencode/gemini-4-hydrogen",
+        "opencode/gemini-4-neon",
+        "opencode/big-pickle",
+        "opencode/deepseek-v4-pro",
+        "opencode/deepseek-v4.1-flash",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/flint-40b-free",
+        "opencode/glm-5.3",
+        "opencode/glm-5.3-flash",
+        "opencode/hy4-flash-free",
+        "opencode/iceman-free",
+        "opencode/kimi-k3",
+        "opencode/kimi-k3.1-pro",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/minimax-m2.5",
+        "opencode/minimax-m2.7",
+        "opencode/minimax-m3",
+        "opencode/mistral-large-4",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode/qwen3.8-max",
+        "opencode/seaglass-alpha-free",
+        "opencode/tidepool-alpha-free",
+        "opencode/gpt-5",
+        "opencode/gpt-5-codex",
+        "opencode/gpt-5-nano",
+        "opencode/gpt-5.1",
+        "opencode/gpt-5.1-codex",
+        "opencode/gpt-5.1-codex-max",
+        "opencode/gpt-5.1-codex-mini",
+        "opencode/gpt-5.2",
+        "opencode/gpt-5.2-codex",
+        "opencode/gpt-5.3-codex",
+        "opencode/gpt-5.4",
+        "opencode/gpt-5.4-mini",
+        "opencode/gpt-5.4-nano",
+        "opencode/gpt-5.4-pro",
+        "opencode/gpt-5.5",
+        "opencode/gpt-5.5-pro",
+        "opencode/gpt-5.6-luna",
+        "opencode/gpt-5.6-sol",
+        "opencode/gpt-5.6-terra",
+        "opencode/gpt-6-astra",
+        "opencode/gpt-6-luna",
+        "opencode/gpt-6-sol",
+        "opencode/gpt-6.1-sol",
+        "opencode/gpt-6.2-astra",
+        "opencode/gpt-6.2-sol",
+        "opencode/grok-4.5",
+        "opencode/grok-4.6",
+        "opencode/grok-4.7",
+        "opencode/grok-build-0.1",
+        "opencode/muse-ember-1.0",
+        "opencode/muse-spark-1.2",
+        "opencode/muse-spark-1.3",
+        "opencode/muse-wonder-1.0",
+        "radius/kimi-k3",
+        "radius/deepseek-v4.1-flash",
+        "radius/glm-5.3",
+        "radius/glm-5.3-flash",
+        "radius/glm-5.4",
+        "radius/claude-fable-5",
+        "radius/claude-fable-5-1",
+        "radius/claude-fable-5-2",
+        "radius/claude-haiku-4-5",
+        "radius/claude-haiku-5-5",
+        "radius/claude-opus-4-5",
+        "radius/claude-opus-4-8",
+        "radius/claude-opus-5",
+        "radius/claude-opus-5-5",
+        "radius/claude-sonnet-5",
+        "radius/claude-sonnet-5-5",
+        "radius/gpt-5.6-luna",
+        "radius/gpt-5.6-sol",
+        "radius/gpt-5.6-terra",
+        "radius/gpt-6-luna",
+        "radius/gpt-6-sol",
+        "radius/gpt-6.1-sol",
+        "radius/gpt-6.2-astra",
+        "radius/gpt-6.2-sol",
+        "radius/grok-4.7",
+        "radius/gpt-6-astra",
+        "radius/recursive/flint",
+        "radius/minimax-m3",
+        "radius/minimax-m3.1-flash",
+        "radius/kimi-k3.1-pro",
+        "radius/gemini-3.8-flash",
+        "radius/gemini-4-argon",
+        "radius/gemini-4-hydrogen",
+        "radius/gemini-4-neon",
+        "radius/gemini-4-neon-fast",
+        "radius/gpt-6.1-terra",
+        "radius/mistral-large-4",
+        "radius/cheap",
+        "radius/balanced",
+        "radius/precise",
+        "magpie/group/flash-free",
+        "magpie/group/bailian-lite",
+        "magpie/group/bailian-flash",
+        "magpie/group/bailian-pro",
+        "magpie/group/bailian-ultra",
+        "magpie/auto/deepseek-v4.1-flash",
+        "magpie/auto/glm-5.3-flash",
+        "magpie/auto/glm-5.3",
+        "magpie/auto/minimax-m3.1-flash",
+        "magpie/auto/kimi-k3.1-pro",
+        "magpie/auto/big-pickle",
+        "magpie/auto/mimo-v2.6-flash-free",
+        "magpie/auto/deepseek-v4.1-flash-free",
+        "magpie/auto/qwen3.8-flash",
+        "magpie/auto/iceman-free",
+        "magpie/auto/flint-40b-free",
+        "magpie/auto/nemotron-3.5-super-vl-free",
+        "magpie/auto/nemotron-3.5-lightning-free",
+        "magpie/auto/hy4-flash-free",
+        "magpie/auto/gpt-6.2-sol",
+        "magpie/auto/kimi-k3",
+        "magpie/auto/gpt-6.1-terra",
+        "magpie/opencode-zen/big-pickle",
+        "magpie/opencode-zen/mimo-v2.6-flash-free",
+        "magpie/opencode-zen/deepseek-v4.1-flash-free",
+        "magpie/opencode-zen/claude-haiku-5-5",
+        "magpie/opencode-zen/deepseek-v4.1-flash",
+        "magpie/opencode-zen/gemini-3.8-flash",
+        "magpie/opencode-zen/gemini-4-argon",
+        "magpie/opencode-zen/glm-5.3-flash",
+        "magpie/opencode-zen/gpt-6-luna",
+        "magpie/opencode-zen/muse-wonder-1.0",
+        "magpie/opencode-zen/qwen3.8-flash",
+        "magpie/opencode-zen/iceman-free",
+        "magpie/opencode-zen/beam-free",
+        "magpie/opencode-zen/flint-40b-free",
+        "magpie/opencode-zen/nemotron-3.5-super-vl-free",
+        "magpie/opencode-zen/nemotron-3.5-lightning-free",
+        "magpie/opencode-zen/muse-ember-1.0",
+        "magpie/opencode-zen/claude-fable-5-2",
+        "magpie/opencode-zen/gemini-4-carbon",
+        "magpie/opencode-zen/gemini-4-hydrogen",
+        "magpie/opencode-zen/hy4-flash-free",
+        "magpie/opencode-zen/gpt-6.2-sol",
+        "magpie/opencode-zen/gpt-6.2-astra",
+        "magpie/opencode-zen/tidepool-alpha-free",
+        "magpie/opencode-zen/gemini-4-neon",
+        "magpie/opencode-zen/gemini-omni-1.2-flash",
+        "magpie/opencode-zen/kimi-k3.1-pro",
+        "magpie/bailian/qwen4-max",
+        "magpie/bailian/kimi/kimi-k3.1-pro",
+        "magpie/bailian/ZHIPU/GLM-5.3-Flash",
+        "magpie/bailian/qwen3.8-flash",
+        "magpie/bailian/kimi-k3",
+        "magpie/bailian/ZHIPU/GLM-5.3",
+        "magpie/bailian/deepseek-v4.1-flash",
+        "magpie/nvidia/z-ai/glm-5.3-flash",
+        "magpie/nvidia/minimaxai/minimax-m3.1-flash",
+        "magpie/openai/gpt-6-luna",
+        "magpie/openai/gpt-6.1-terra",
+        "magpie/openai/gpt-6.2-sol",
+        "magpie/workbuddy-ai/deepseek-v4.1-flash-sg",
+        "magpie/workbuddy-ai/gemini-3.8-flash",
+        "magpie/workbuddy-ai/glm-5.3",
+        "magpie/workbuddy-ai/glm-5.3-flash",
+        "magpie/workbuddy-ai/kimi-k3.1-pro",
+        "magpie/workbuddy-ai/minimax-m3.1-flash",
+        "magpie/workbuddy-ai/hy4std",
+        "magpie/workbuddy-ai/hy4flash",
+        "magpie/workbuddy-ai/hy4flash-free",
+        "magpie/workbuddy-ai/kimi-k3",
+        "magpie/workbuddy-ai/deepseek-v4.1-flash",
+        "magpie/qoder/ultimate",
+        "magpie/qoder/efficient",
+        "magpie/qoder/smodel",
+        "magpie/qoder/cmodel",
+        "magpie/qoder/qmodel_latest",
+        "magpie/qoder/qfmodel",
+        "magpie/qoder/gmodel_latest",
+        "magpie/qoder/gfmodel",
+        "magpie/qoder/kmodel_latest",
+        "magpie/qoder/dmodel",
+        "magpie/qoder/dfmodel",
+        "magpie/qoder/mmodel",
+        "magpie/opencode-zen-free/seaglass-alpha-free",
+        "magpie/opencode-zen-free/subq-savant-1.4-free",
+        "magpie/opencode-zen-free/tinsel-alpha-free",
+        "magpie/opencode-zen-free/kimi-k3.1-pro",
+        "magpie/opencode-zen-free/big-pickle",
+        "magpie/opencode-zen-free/mimo-v2.6-flash-free",
+        "magpie/opencode-zen-free/deepseek-v4.1-flash-free",
+        "magpie/opencode-zen-free/iceman-free",
+        "magpie/opencode-zen-free/flint-40b-free",
+        "magpie/opencode-zen-free/nemotron-3.5-super-vl-free",
+        "magpie/opencode-zen-free/nemotron-3.5-lightning-free",
+        "magpie/opencode-zen-free/hy4-flash-free",
+        "openai-codex/gpt-6.3-astra",
+        "opencode/amazon-ergo-1.0",
+        "opencode/deepseek-v4.1-flash-ultra-fast",
+        "opencode/flint-v1.1-free",
+        "opencode/qwen3.8-omni-flash",
+        "opencode/gpt-6.3-astra",
+        "opencode/muse-ember-1.1-free",
+        "opencode/subq-savant-1.4-free",
+        "magpie/auto/seaglass-alpha-free",
+        "magpie/auto/subq-savant-1.4-free",
+        "magpie/auto/tinsel-alpha-free",
+        "magpie/auto/glm-5.4",
+        "magpie/opencode-zen/seaglass-alpha-free",
+        "magpie/opencode-zen/subq-savant-1.4-free",
+        "magpie/opencode-zen/tinsel-alpha-free",
+        "magpie/bailian/ZHIPU/GLM-5.4",
+        "magpie/bailian/glm-5.4",
+        "magpie/bailian/deepseek-v4.1-flash-1017",
+        "magpie/workbuddy-ai/glm-5.4",
+        "magpie/qoder/fast",
+        "magpie/qoder/mmodel_latest",
+        "magpie/qoder/jmodel"
+      ],
+      "modelOrder": []
+    },
+    "claudeAgent": {
+      "hiddenModels": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-fable-5-2",
+        "claude-fable-5-1",
+        "claude-fable-5",
+        "claude-opus-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-sonnet-5",
+        "claude-sonnet-4-6",
+        "claude-haiku-5-5",
+        "claude-haiku-4-5"
+      ],
+      "modelOrder": [
+        "group/lite",
+        "group/flash",
+        "group/pro",
+        "group/ultra"
+      ]
+    },
+    "antigravity": {
+      "hiddenModels": [
+        "gemini-pro-orchestrator",
+        "gemini-pro-orchestrator-neon",
+        "gemini-pro-orchestrator-argon"
+      ],
+      "modelOrder": []
+    },
+    "opencode": {
+      "hiddenModels": [
+        "opencode-go/beam-contributor",
+        "google-vertex/claude-fable-5@default",
+        "google-vertex/claude-fable-5-1@default",
+        "google-vertex/claude-fable-5-2@default",
+        "google-vertex/claude-fable-5-2@default-fast",
+        "google-vertex/claude-haiku-4-5@20251001",
+        "google-vertex/claude-haiku-5-5@default",
+        "opencode-go/claude-haiku-5-5",
+        "google-vertex/claude-opus-4-6@default",
+        "google-vertex/claude-opus-4-7@default",
+        "google-vertex/claude-opus-4-8@default",
+        "google-vertex/claude-opus-5@default",
+        "google-vertex/claude-opus-5-5@default",
+        "google-vertex/claude-sonnet-4-6@default",
+        "google-vertex/claude-sonnet-5@default",
+        "google-vertex/claude-sonnet-5-5@default",
+        "google-vertex/codestral-2",
+        "opencode-go/deepseek-v4-pro",
+        "google-vertex/deepseek-ai/deepseek-v4.1-flash-maas",
+        "google-vertex/deepseek-ai/deepseek-v4.1-flash-1017-maas",
+        "opencode-go/deepseek-v4.1-flash",
+        "opencode/flint-40b-free",
+        "google-vertex/gemini-3-flash-preview",
+        "google-vertex/gemini-3.1-flash-lite",
+        "google-vertex/gemini-3.1-pro-preview",
+        "google-vertex/gemini-3.1-pro-preview-customtools",
+        "google-vertex/gemini-3.5-flash",
+        "google-vertex/gemini-3.5-flash-lite",
+        "google-vertex/gemini-3.8-flash",
+        "google-vertex/gemini-4-argon",
+        "opencode-go/gemini-4-argon",
+        "google-vertex/gemini-4-carbon",
+        "google-vertex/gemini-4-hydrogen",
+        "google-vertex/gemini-4-neon",
+        "google-vertex/gemini-robotics-er-2-preview",
+        "google-vertex/google/gemma-4-26b-a4b-it-maas",
+        "google-vertex/zai-org/glm-5.2-maas",
+        "opencode-go/glm-5.3",
+        "opencode-go/glm-5.3-flash",
+        "opencode-go/glm-5.4",
+        "google-vertex/openai/gpt-oss-120b-maas",
+        "opencode-go/gpt-5.6-luna",
+        "opencode-go/gpt-6-luna",
+        "google-vertex/xai/grok-4.20-non-reasoning",
+        "google-vertex/xai/grok-4.20-reasoning",
+        "google-vertex/xai/grok-4.3",
+        "google-vertex/xai/grok-4.6",
+        "google-vertex/xai/grok-4.7",
+        "opencode-go/grok-4.7",
+        "opencode-go/hy4",
+        "opencode-go/hy4-flash",
+        "opencode-go/iceman-contributor-free",
+        "opencode/iceman-free",
+        "opencode-go/kimi-k3",
+        "opencode-go/kimi-k3.1-pro",
+        "google-vertex/meta/llama-4-maverick-17b-128e-instruct-maas",
+        "google-vertex/meta/llama-4-scout-17b-16e-instruct-maas",
+        "opencode-go/longcat-2.5",
+        "opencode-go/mimo-v2.6-flash",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode-go/mimo-v2.6-pro",
+        "opencode-go/minimax-m3.1-flash",
+        "opencode-go/minimax-m4",
+        "opencode-go/minimax-m3",
+        "google-vertex/mistral-medium-3",
+        "google-vertex/mistral-small-2503",
+        "google-vertex/muse-ember-1.0",
+        "opencode-go/muse-spark-1.2-contributor",
+        "google-vertex/muse-spark-1.3",
+        "opencode-go/muse-spark-1.3-contributor",
+        "google-vertex/muse-wonder-1.0",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode-go/qwen3.7-plus",
+        "opencode-go/qwen3.8-flash",
+        "opencode-go/qwen3.8-max",
+        "opencode-go/qwen4-max",
+        "opencode/seaglass-alpha-free",
+        "opencode-go/step-5",
+        "opencode-go/subq-savant-1.4-free",
+        "opencode/subq-savant-1.4-free",
+        "opencode/tidepool-alpha-free",
+        "opencode/tinsel-alpha-free"
+      ],
+      "modelOrder": []
+    }
+  },
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
+  "idleCompaction": "onReturn",
+  "threadGroupsEnabled": true,
+  "addProjectBaseDirectory": "~/Developer/",
+  "ghqCloneLayout": true,
+  "textGenerationModelSelection": {
+    "instanceId": "custom",
+    "model": "group/lite"
+  },
+  "providerInstances": {
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "environment": [
+        {
+          "name": "ANTHROPIC_BASE_URL",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "ANTHROPIC_AUTH_TOKEN",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "MAGPIE_API_KEY",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "ANTHROPIC_DEFAULT_OPUS_MODEL",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "ANTHROPIC_DEFAULT_FABLE_MODEL",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "ANTHROPIC_SMALL_FAST_MODEL",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "CLAUDE_CODE_ALWAYS_ENABLE_EFFORT",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        }
+      ],
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "customModels": [
+          {
+            "slug": "group/lite",
+            "name": "Lite",
+            "capabilities": {
+              "optionDescriptors": [
+                {
+                  "id": "effort",
+                  "label": "Reasoning",
+                  "type": "select",
+                  "options": [
+                    {
+                      "id": "low",
+                      "label": "Low"
+                    },
+                    {
+                      "id": "high",
+                      "label": "High"
+                    },
+                    {
+                      "id": "max",
+                      "label": "Max",
+                      "isDefault": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "slug": "group/flash",
+            "name": "Flash",
+            "capabilities": {
+              "optionDescriptors": [
+                {
+                  "id": "effort",
+                  "label": "Reasoning",
+                  "type": "select",
+                  "options": [
+                    {
+                      "id": "low",
+                      "label": "Low"
+                    },
+                    {
+                      "id": "high",
+                      "label": "High"
+                    },
+                    {
+                      "id": "max",
+                      "label": "Max",
+                      "isDefault": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "slug": "group/pro",
+            "name": "Pro",
+            "capabilities": {
+              "optionDescriptors": [
+                {
+                  "id": "effort",
+                  "label": "Reasoning",
+                  "type": "select",
+                  "options": [
+                    {
+                      "id": "low",
+                      "label": "Low"
+                    },
+                    {
+                      "id": "high",
+                      "label": "High"
+                    },
+                    {
+                      "id": "max",
+                      "label": "Max",
+                      "isDefault": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "slug": "group/ultra",
+            "name": "Ultra",
+            "capabilities": {
+              "optionDescriptors": [
+                {
+                  "id": "effort",
+                  "label": "Reasoning",
+                  "type": "select",
+                  "options": [
+                    {
+                      "id": "low",
+                      "label": "Low"
+                    },
+                    {
+                      "id": "high",
+                      "label": "High"
+                    },
+                    {
+                      "id": "max",
+                      "label": "Max",
+                      "isDefault": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "codex": {
+      "driver": "codex",
+      "usageAccess": "allowed"
+    },
+    "pi": {
+      "driver": "pi",
+      "displayName": "Pi",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "opencode": {
+      "driver": "opencode",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "cursor": {
+      "driver": "cursor",
+      "enabled": false,
+      "usageAccess": "allowed"
+    }
+  },
+  "usageLimitSources": {
+    "cliproxy-10.10.0.195-8317": {
+      "kind": "cliproxy",
+      "url": "http://10.10.0.195:8317",
+      "managementKey": "••••••",
+      "enabled": true
+    }
+  },
+  "textGenerators": {
+    "custom": {
+      "kind": "openaiCompatible",
+      "label": "magpie",
+      "baseUrl": "http://10.10.0.195:3425/v1",
+      "apiKey": "••••••",
+      "enabled": true
+    }
+  }
+}

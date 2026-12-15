@@ -28,11 +28,12 @@ The bootstrap script:
 1. Checks Xcode Command Line Tools and prompts for installation if needed.
 2. Installs Homebrew when missing and runs the Brewfile.
 3. Initializes and applies the dotfiles, creates an empty local secrets file if needed, and creates the development workspace.
-4. Sets global Git identity and ignores, configures pinentry-mac, and restarts gpg-agent.
+4. Sets global Git identity, ignores, default branch, and HTTP tuning; configures delta and Git LFS when those tools are installed, and enables commit signing only when the signing key is imported. Configures pinentry-mac and restarts gpg-agent.
 5. Sets up Node.js LTS with mise (shims mode) and pnpm through Corepack; installs Bun and uv when missing.
 6. Attempts to install amp, opencode, pi, Claude Code, Gemini CLI, and Codex from their official installers, not Homebrew. These agent installation failures are treated as optional; check the output rather than assuming every CLI was installed.
+7. Imports the T3 Code settings snapshot when T3 Code has already run on the Mac; otherwise it prints the command to run later.
 
-The Brewfile includes Go, Rust, mise, Python, shell plugins, Git tools, and GUI apps including Ghostty, Cursor, and Zed. Qwen has a shell wrapper but no bootstrap installation step. Authentication for AI tools is separate from installation. Open a new terminal when setup finishes.
+The Brewfile includes Go, Rust, mise, Python, shell plugins, Git tools, and GUI apps including Ghostty, CotEditor, and Google Chrome, plus the Google Cloud CLI. Qwen has a shell wrapper but no bootstrap installation step. Authentication for AI tools is separate from installation. Open a new terminal when setup finishes.
 
 ## Managed files
 
@@ -52,9 +53,9 @@ chezmoi maps `dot_` to a leading dot, strips `executable_` while setting executa
 | `dot_claude/executable_statusline.sh`, `dot_claude/statusline.d/` | Claude status line and its directory/usage helpers |
 | `dot_claude/CLAUDE.md`, `dot_codex/AGENTS.md` | User-level Claude and Codex guidance |
 | `dot_gitignore_global` | `~/.gitignore_global` |
-| `Brewfile`, `bootstrap.sh`, `tests/` | Repository-side installation and validation files, not deployed to HOME |
+| `Brewfile`, `bootstrap.sh`, `t3/`, `tests/` | Repository-side installation, T3 Code settings snapshot and sync script, and validation files, not deployed to HOME |
 
-[.chezmoiignore](.chezmoiignore) also excludes the root READMEs, local secrets, local Zsh overrides, project memory, and Git-agent metadata from deployment.
+[.chezmoiignore](.chezmoiignore) also excludes the root READMEs, local secrets, local Zsh overrides, project memory, Git-agent metadata, and the repository-only `t3/` directory from deployment.
 
 ## Zsh
 
@@ -136,6 +137,19 @@ chmod 600 "$HOME/.config/zsh/.secret"
 ```
 
 Enter exported credentials with your editor. Put final machine-specific overrides in `~/.zshrc.local`. Existing `~/.local/bin/env` and `~/.config/event-sync/env.sh` are sourced before modules; those files are optional and not provided here.
+
+## T3 Code
+
+T3 Code keeps its settings in `~/.t3/userdata/` and rewrites them at runtime, so chezmoi does not manage them. The repository holds a portable snapshot in `t3/` and the `t3/t3-settings.zsh` script:
+
+```bash
+zsh t3/t3-settings.zsh export   # after changing settings in T3 Code: refresh t3/
+zsh t3/t3-settings.zsh import   # on another Mac: merge t3/ into the live settings
+```
+
+The snapshot covers `settings.json` (provider instances, including the Claude agent's custom models, environment variable names, and model order; favorites; usage sources), `client-settings.json` (interface preferences), and `keybindings.json`. Export removes the machine label `environmentName` and replaces any inline credential with a placeholder. Import merges the snapshot into the live file: snapshot keys win, keys that exist only on that machine stay. Close T3 Code before importing.
+
+Not covered: the secret values behind the Claude agent's environment variables (T3 Code keeps them in its own secret store; enter them again on the new Mac), thread and project state, and the environment-level preferences (worktree base, background activity, commit style), which are set per machine. T3 Code itself is installed manually.
 
 ## Validation
 

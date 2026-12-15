@@ -19,6 +19,8 @@ print_info()    { echo -e "${BLUE}${BOLD}    $1${NC}"; }
 
 echo -e "${CYAN}${BOLD}🚀 Starting environment bootstrap...${NC}"
 
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+
 # ==========================================
 # 0. Prerequisites
 # ==========================================
@@ -63,7 +65,7 @@ fi
 # 2. Homebrew Packages
 # ==========================================
 print_header "📦 Homebrew Packages"
-BREWFILE_PATH="$(cd "$(dirname "$0")" && pwd)/Brewfile"
+BREWFILE_PATH="$REPO_DIR/Brewfile"
 if [[ ! -f "$BREWFILE_PATH" ]]; then
   print_error "Brewfile not found at $BREWFILE_PATH"
   exit 1
@@ -104,6 +106,26 @@ print_header "🔧 Git"
 git config --global user.name  "Frad LEE"
 git config --global user.email "fradser@gmail.com"
 git config --global core.excludesfile "$HOME/.gitignore_global"
+git config --global init.defaultBranch main
+git config --global tag.gpgsign true
+git config --global http.lowSpeedLimit 0
+git config --global http.lowSpeedTime 999999
+git config --global http.postBuffer 524288000
+if command -v delta >/dev/null 2>&1; then
+  git config --global core.pager delta
+  git config --global interactive.diffFilter "delta --color-only"
+  git config --global delta.navigate true
+fi
+if command -v git-lfs >/dev/null 2>&1; then
+  git lfs install --skip-repo >/dev/null
+fi
+GPG_SIGNING_KEY="A38569A09EC38E02"
+if gpg --list-secret-keys "$GPG_SIGNING_KEY" >/dev/null 2>&1; then
+  git config --global user.signingkey "$GPG_SIGNING_KEY"
+  git config --global commit.gpgsign true
+else
+  print_info "GPG key $GPG_SIGNING_KEY is not imported: commit signing stays off until it is (rerun this script)"
+fi
 print_success "Git configured"
 
 # ==========================================
@@ -205,6 +227,16 @@ install_agent pi       https://pi.dev/install.sh                 sh
 install_agent claude   https://claude.ai/install.sh              bash
 install_agent gemini   https://antigravity.google/cli/install.sh bash 'Gemini CLI'
 install_agent codex    https://chatgpt.com/codex/install.sh      sh   'Codex'
+
+# ==========================================
+# 11. T3 Code settings
+# ==========================================
+print_header "🧭 T3 Code"
+if [[ -f "$HOME/.t3/userdata/settings.json" ]]; then
+  zsh "$REPO_DIR/t3/t3-settings.zsh" import
+else
+  print_info "T3 Code has not run on this Mac yet; start it once, then run: zsh t3/t3-settings.zsh import"
+fi
 
 # ==========================================
 # Done

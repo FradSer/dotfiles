@@ -28,11 +28,12 @@ zsh bootstrap.sh
 1. 检查 Xcode Command Line Tools，缺失时提示安装。
 2. 在缺失时安装 Homebrew，并执行 Brewfile。
 3. 初始化并应用 dotfiles，按需创建空的本机 secrets 文件，并创建开发工作目录。
-4. 设置全局 Git 身份与忽略规则，配置 pinentry-mac，并重启 gpg-agent。
+4. 设置全局 Git 身份、忽略规则、默认分支和 HTTP 调优项；在 delta 与 Git LFS 已安装时配置对应设置，仅在签名密钥已导入时启用提交签名。配置 pinentry-mac，并重启 gpg-agent。
 5. 通过 mise（shims 模式）配置 Node.js LTS，通过 Corepack 启用 pnpm；在缺失时安装 Bun 和 uv。
 6. 尝试用官方安装器（而不是 Homebrew）安装 amp、opencode、pi、Claude Code、Gemini CLI 和 Codex。这些代理工具的安装失败不会阻止后续步骤，请检查输出，不要假定所有 CLI 都已安装。
+7. 在 T3 Code 已运行过的 Mac 上导入 T3 Code 设置快照；否则打印稍后要执行的命令。
 
-Brewfile 包含 Go、Rust、mise、Python、shell 插件、Git 工具，以及 Ghostty、Cursor、Zed 等 GUI 应用。Qwen 有 shell 包装函数，但没有引导安装步骤。AI 工具的认证需另行完成。安装结束后请打开新终端。
+Brewfile 包含 Go、Rust、mise、Python、shell 插件、Git 工具，以及 Ghostty、CotEditor、Google Chrome 等 GUI 应用和 Google Cloud CLI。Qwen 有 shell 包装函数，但没有引导安装步骤。AI 工具的认证需另行完成。安装结束后请打开新终端。
 
 ## 托管文件
 
@@ -52,9 +53,9 @@ chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并�
 | `dot_claude/executable_statusline.sh`, `dot_claude/statusline.d/` | Claude 状态栏及目录、用量辅助脚本 |
 | `dot_claude/CLAUDE.md`, `dot_codex/AGENTS.md` | 用户级 Claude 和 Codex 指引 |
 | `dot_gitignore_global` | `~/.gitignore_global` |
-| `Brewfile`, `bootstrap.sh`, `tests/` | 仓库内的安装与验证文件，不部署到 HOME |
+| `Brewfile`, `bootstrap.sh`, `t3/`, `tests/` | 仓库内的安装、T3 Code 设置快照与同步脚本、验证文件，不部署到 HOME |
 
-[.chezmoiignore](.chezmoiignore) 还将根目录 README、本机 secrets、本机 Zsh 覆盖配置、项目记忆和 Git-agent 元数据排除在部署范围之外。
+[.chezmoiignore](.chezmoiignore) 还将根目录 README、本机 secrets、本机 Zsh 覆盖配置、项目记忆、Git-agent 元数据，以及仅供仓库使用的 `t3/` 目录排除在部署范围之外。
 
 ## Zsh
 
@@ -136,6 +137,19 @@ chmod 600 "$HOME/.config/zsh/.secret"
 ```
 
 使用编辑器填写需要导出的凭证。最终的机器专属覆盖设置放在 `~/.zshrc.local`。已有的 `~/.local/bin/env` 和 `~/.config/event-sync/env.sh` 会在模块之前加载；它们是可选文件，不由本仓库提供。
+
+## T3 Code
+
+T3 Code 的设置位于 `~/.t3/userdata/`，并会在运行时重写，因此不由 chezmoi 管理。仓库在 `t3/` 保存一份可移植快照，并提供 `t3/t3-settings.zsh`：
+
+```bash
+zsh t3/t3-settings.zsh export   # 在 T3 Code 中修改设置后：刷新 t3/
+zsh t3/t3-settings.zsh import   # 在另一台 Mac 上：把 t3/ 合并进本机设置
+```
+
+快照包含 `settings.json`（provider 实例，含 Claude agent 的自定义模型、环境变量名和模型顺序；收藏；用量来源）、`client-settings.json`（界面偏好）和 `keybindings.json`。导出会去掉机器标签 `environmentName`，并把任何内联凭据替换为占位符。导入会把快照合并进本机文件：快照中的键优先生效，只存在于本机的键保留。导入前请先关闭 T3 Code。
+
+不包含的内容：Claude agent 环境变量背后的密钥值（T3 Code 存在自己的密钥库中，需在新 Mac 上重新填写）、线程与项目状态，以及环境级偏好（worktree 基准、后台活动、提交风格），这些需要在每台机器上单独设置。T3 Code 本身需手动安装。
 
 ## 验证
 

@@ -30,6 +30,7 @@ brew "gh"            # GitHub CLI
 brew "tmux"          # Terminal multiplexer
 brew "yt-dlp"        # Media downloader
 brew "chezmoi"       # Dotfiles manager
+brew "coreutils"     # dircolors for LS_COLORS
 brew "gnupg"         # GPG encryption
 brew "pinentry-mac"  # macOS GPG pinentry
 brew "mole"          # Deep clean and optimize your Mac
@@ -47,9 +48,9 @@ brew "fzf-tab"
 
 # --- Casks (GUI Apps) ---
 cask "ghostty"       # Primary Terminal
-cask "cursor"        # Primary AI Editor
-cask "zed"           # Alternative Fast Editor
+cask "coteditor"     # GUI editor used by EDITOR, esecret and GIT_EDITOR
 cask "font-maple-mono-nf-cn" # Typography (with CN support)
 cask "google-chrome" # Browser
+cask "gcloud-cli"    # Google Cloud SDK, sourced from ~/.zshrc.local
 # Interpreted, interactive, object-oriented programming language
 brew "python"
