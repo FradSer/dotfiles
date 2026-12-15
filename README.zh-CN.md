@@ -29,7 +29,7 @@ zsh bootstrap.sh
 2. 在缺失时安装 Homebrew，并执行 Brewfile。
 3. 初始化并应用 dotfiles，按需创建空的本机 secrets 文件，并创建开发工作目录。
 4. 设置全局 Git 身份、忽略规则、默认分支和 HTTP 调优项；在 delta 与 Git LFS 已安装时配置对应设置，仅在签名密钥已导入时启用提交签名。配置 pinentry-mac，并重启 gpg-agent。
-5. 通过 mise（shims 模式）配置 Node.js LTS，通过 Corepack 启用 pnpm；在缺失时安装 Bun 和 uv。
+5. 通过 mise（shims 模式）配置 Node.js LTS；有 Corepack 时通过它启用 pnpm，否则通过 npm 安装 pnpm；在缺失时安装 Bun 和 uv。
 6. 尝试用官方安装器（而不是 Homebrew）安装 amp、opencode、pi、Claude Code、Gemini CLI 和 Codex。这些代理工具的安装失败不会阻止后续步骤，请检查输出，不要假定所有 CLI 都已安装。
 7. 在 T3 Code 已运行过的 Mac 上导入 T3 Code 设置快照；否则打印稍后要执行的命令。
 

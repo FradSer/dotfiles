@@ -29,7 +29,7 @@ The bootstrap script:
 2. Installs Homebrew when missing and runs the Brewfile.
 3. Initializes and applies the dotfiles, creates an empty local secrets file if needed, and creates the development workspace.
 4. Sets global Git identity, ignores, default branch, and HTTP tuning; configures delta and Git LFS when those tools are installed, and enables commit signing only when the signing key is imported. Configures pinentry-mac and restarts gpg-agent.
-5. Sets up Node.js LTS with mise (shims mode) and pnpm through Corepack; installs Bun and uv when missing.
+5. Sets up Node.js LTS with mise (shims mode) and installs pnpm through Corepack when available, otherwise through npm; installs Bun and uv when missing.
 6. Attempts to install amp, opencode, pi, Claude Code, Gemini CLI, and Codex from their official installers, not Homebrew. These agent installation failures are treated as optional; check the output rather than assuming every CLI was installed.
 7. Imports the T3 Code settings snapshot when T3 Code has already run on the Mac; otherwise it prints the command to run later.
 

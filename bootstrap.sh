@@ -166,8 +166,13 @@ print_step "Installing Node.js LTS..."
 mise use -g node@lts
 print_success "Node.js $(node -v) ready"
 
-print_step "Enabling pnpm via Corepack..."
-corepack enable pnpm
+print_step "Installing pnpm..."
+if command -v corepack >/dev/null 2>&1; then
+  corepack enable pnpm
+else
+  # Node.js 25 and newer no longer ship Corepack.
+  npm install -g pnpm
+fi
 mise reshim
 print_success "pnpm $(pnpm -v) enabled"
 
