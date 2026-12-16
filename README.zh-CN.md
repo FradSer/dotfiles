@@ -132,12 +132,20 @@ brew install jq
 
 chezmoi 的加密设置位于仓库根目录的 `.chezmoi.toml.tmpl`，指定 GPG 加密和 recipient `A38569A09EC38E02`。每台机器在 `chezmoi apply` 前都需要把该私钥导入 GPG keyring。
 
-在源机器更新凭证：
+在源机器更新凭证时，运行托管的辅助命令（会编辑并重新加密写入源文件）：
+
+```bash
+chezmoi-secret
+git -C "$(chezmoi source-path)" add dot_config/zsh/encrypted_private_dot_secret.asc
+git -C "$(chezmoi source-path)" commit -m "secrets: update encrypted secrets"
+git -C "$(chezmoi source-path)" push
+```
+
+等价的手动流程：
 
 ```bash
 "$EDITOR" "$HOME/.config/zsh/.secret"
 chezmoi re-add --encrypt "$HOME/.config/zsh/.secret"
-chezmoi source-path   # 提交并推送生成的 .asc 文件
 ```
 
 在其他机器上拉取仓库后照常应用，解密文件会以 600 权限写入：

@@ -132,12 +132,20 @@ Keep credentials in `~/.config/zsh/.secret`, not in provider TOML or plaintext v
 
 Chezmoi's encryption settings live in `.chezmoi.toml.tmpl` at the repository root. It selects GPG encryption with recipient `A38569A09EC38E02`. Every machine needs that secret key in its GPG keyring before running `chezmoi apply`.
 
-To update credentials on the source machine:
+To update credentials on the source machine, run the managed helper (it edits, then re-adds the encrypted source):
+
+```bash
+chezmoi-secret
+git -C "$(chezmoi source-path)" add dot_config/zsh/encrypted_private_dot_secret.asc
+git -C "$(chezmoi source-path)" commit -m "secrets: update encrypted secrets"
+git -C "$(chezmoi source-path)" push
+```
+
+Equivalent manual flow:
 
 ```bash
 "$EDITOR" "$HOME/.config/zsh/.secret"
 chezmoi re-add --encrypt "$HOME/.config/zsh/.secret"
-chezmoi source-path   # commit and push the generated .asc file
 ```
 
 On another machine, pull the repository and apply as usual; the decrypted file is written with mode 600:
