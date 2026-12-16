@@ -26,8 +26,8 @@ zsh bootstrap.sh
 引导脚本会：
 
 1. 检查 Xcode Command Line Tools，缺失时提示安装。
-2. 在缺失时安装 Homebrew，并执行 Brewfile。
-3. 初始化并应用 dotfiles，按需创建空的本机 secrets 文件，并创建开发工作目录。
+2. 在缺失时安装 Homebrew，执行 Brewfile，并检查解密 secrets 所需的 GPG 私钥。
+3. 初始化并应用 dotfiles，包括解密后的 `~/.config/zsh/.secret`，并创建开发工作目录。
 4. 设置全局 Git 身份、忽略规则、默认分支和 HTTP 调优项；在 delta 与 Git LFS 已安装时配置对应设置，仅在签名密钥已导入时启用提交签名。配置 pinentry-mac，并重启 gpg-agent。
 5. 通过 mise（shims 模式）配置 Node.js LTS；有 Corepack 时通过它启用 pnpm，否则通过 npm 安装 pnpm；在缺失时安装 Bun 和 uv。
 6. 尝试用官方安装器（而不是 Homebrew）安装 amp、opencode、pi、Claude Code、Gemini CLI 和 Codex。这些代理工具的安装失败不会阻止后续步骤，请检查输出，不要假定所有 CLI 都已安装。
@@ -55,7 +55,7 @@ chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并�
 | `dot_gitignore_global` | `~/.gitignore_global` |
 | `Brewfile`, `bootstrap.sh`, `t3/`, `tests/` | 仓库内的安装、T3 Code 设置快照与同步脚本、验证文件，不部署到 HOME |
 
-[.chezmoiignore](.chezmoiignore) 还将根目录 README、本机 secrets、本机 Zsh 覆盖配置、项目记忆、Git-agent 元数据，以及仅供仓库使用的 `t3/` 目录排除在部署范围之外。
+[.chezmoiignore](.chezmoiignore) 还将根目录 README、本机 Zsh 覆盖配置、项目记忆、Git-agent 元数据，以及仅供仓库使用的 `t3/` 目录排除在部署范围之外。本机 secrets 文件由加密源文件部署，参见[本机配置与 secrets](#本机配置与-secrets)。
 
 ## Zsh
 
@@ -128,15 +128,26 @@ brew install jq
 
 ## 本机配置与 secrets
 
-凭证放在不受管理的 `~/.config/zsh/.secret` 中，不要写入 provider TOML 或版本控制文件。以下命令不会覆盖已有文件：
+凭证放在 `~/.config/zsh/.secret` 中，不要写入 provider TOML 或明文版本控制文件。该文件以 GPG 加密源文件（`dot_config/zsh/encrypted_private_dot_secret.asc`）存入本仓库，由 chezmoi 在应用时解密；git 中只有密文，只有 GPG recipient 是公开的。
+
+chezmoi 的加密设置位于仓库根目录的 `.chezmoi.toml.tmpl`，指定 GPG 加密和 recipient `A38569A09EC38E02`。每台机器在 `chezmoi apply` 前都需要把该私钥导入 GPG keyring。
+
+在源机器更新凭证：
 
 ```bash
-mkdir -p "$HOME/.config/zsh"
-touch "$HOME/.config/zsh/.secret"
-chmod 600 "$HOME/.config/zsh/.secret"
+"$EDITOR" "$HOME/.config/zsh/.secret"
+chezmoi re-add --encrypt "$HOME/.config/zsh/.secret"
+chezmoi source-path   # 提交并推送生成的 .asc 文件
 ```
 
-使用编辑器填写需要导出的凭证。最终的机器专属覆盖设置放在 `~/.zshrc.local`。已有的 `~/.local/bin/env` 和 `~/.config/event-sync/env.sh` 会在模块之前加载；它们是可选文件，不由本仓库提供。
+在其他机器上拉取仓库后照常应用，解密文件会以 600 权限写入：
+
+```bash
+git -C "$(chezmoi source-path)" pull --ff-only
+chezmoi apply
+```
+
+最终的机器专属覆盖设置放在 `~/.zshrc.local`。已有的 `~/.local/bin/env` 和 `~/.config/event-sync/env.sh` 会在模块之前加载；它们是可选文件，不由本仓库提供。
 
 ## T3 Code
 

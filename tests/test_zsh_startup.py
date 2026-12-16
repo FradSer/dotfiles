@@ -50,6 +50,20 @@ class StartupTests(unittest.TestCase):
         self.assertIn(".codex/AGENTS.md", managed)
         self.assertIn(".pi/agent/AGENTS.md", managed)
 
+    def test_bootstrap_checks_gpg_key_before_chezmoi_apply(self):
+        bootstrap = (ROOT / "bootstrap.sh").read_text()
+        key_check = bootstrap.index("gpg --list-secret-keys A38569A09EC38E02")
+        chezmoi_apply = bootstrap.index("chezmoi init")
+        self.assertLess(key_check, chezmoi_apply)
+
+    def test_secret_is_encrypted_and_managed(self):
+        encrypted = ROOT / "dot_config/zsh/encrypted_private_dot_secret.asc"
+        self.assertTrue(encrypted.is_file())
+        self.assertIn("-----BEGIN PGP MESSAGE-----", encrypted.read_text())
+        result = subprocess.run(["chezmoi", "managed", "--include=files"],
+                                text=True, capture_output=True, check=True)
+        self.assertIn(".config/zsh/.secret", result.stdout.splitlines())
+
     def test_optional_plugins(self):
         result = self.shell(f'source {RC}/00-init.zsh; source {RC}/90-plugins.zsh')
         self.assertEqual(result.stderr, "")

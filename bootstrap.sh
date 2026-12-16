@@ -73,6 +73,13 @@ fi
 brew bundle --file="$BREWFILE_PATH"
 print_success "Brew packages synced"
 
+# Encrypted secrets are applied by chezmoi, so the key must exist first.
+if ! gpg --list-secret-keys A38569A09EC38E02 >/dev/null 2>&1; then
+  print_error "GPG secret key A38569A09EC38E02 is required before chezmoi apply"
+  print_info "Import it with: gpg --import /path/to/private-key.asc"
+  exit 1
+fi
+
 # ==========================================
 # 3. Dotfiles (chezmoi)
 # ==========================================
@@ -84,13 +91,6 @@ else
   sh -c "$(curl -fsLS get.chezmoi.io)" -- init "$CHEZMOI_REPO" --apply
 fi
 print_success "Dotfiles applied"
-
-SECRETS_FILE="$HOME/.config/zsh/.secret"
-if [[ ! -f "$SECRETS_FILE" ]]; then
-  mkdir -p "$(dirname "$SECRETS_FILE")"
-  touch "$SECRETS_FILE"
-  print_info "⚠️  Created empty $SECRETS_FILE — sync your secrets manually"
-fi
 
 # ==========================================
 # 4. Workspace

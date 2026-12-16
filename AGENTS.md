@@ -30,7 +30,7 @@ chezmoi add ~/.some-new-config
 - `executable_*` → file is made executable on apply (e.g., `dot_config/zsh/executable_claude-provider.py`)
 - `private_*` → file is applied with mode 600 (e.g., `dot_config/zsh/private_dot_claude-providers.toml`)
 - No `.tmpl` files — all configurations are static (no chezmoi templating in use)
-- `.chezmoiignore` prevents repo-internal files (`README*`, `bootstrap.sh`, `Brewfile`, `bin/`, `tests/`, `.memory/`, `CLAUDE.md`, `.zshrc.local`, `.git-agent`) and local secrets (`dot_config/zsh/.secret`) from deploying to `$HOME`
+- `.chezmoiignore` prevents repo-internal files (`README*`, `bootstrap.sh`, `Brewfile`, `bin/`, `tests/`, `.memory/`, `CLAUDE.md`, `.zshrc.local`, `.git-agent`) from deploying to `$HOME`; the secrets file is deployed from a GPG-encrypted source
 
 ### Modular Zsh Configuration
 
@@ -53,7 +53,7 @@ Loaded in numeric order by `dot_zshrc` from `dot_config/zsh/rc.d/`:
 - Completions live in `dot_config/zsh/completions/` (`_claude`, `_claude-provider`, `_cpf`).
 - Autoloaded functions live in `dot_config/zsh/functions/`; `40-functions.zsh` registers `terminal-tip`, whose body is read on first use.
 - Claude provider management: `dot_config/zsh/executable_claude-provider.py` (Python 3.11+) validates and manages provider definitions in `dot_config/zsh/private_dot_claude-providers.toml` (maps to `~/.config/zsh/.claude-providers.toml`, mode 600).
-- Secrets (API keys and tokens) belong in `~/.config/zsh/.secret` — sourced by `dot_zshrc` but excluded from git.
+- Secrets (API keys and tokens) belong in `~/.config/zsh/.secret`, stored in git only as `dot_config/zsh/encrypted_private_dot_secret.asc` and decrypted by chezmoi. Update it with `chezmoi re-add --encrypt ~/.config/zsh/.secret`.
 
 ### Key Managed Configs
 

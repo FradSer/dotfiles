@@ -26,8 +26,8 @@ zsh bootstrap.sh
 The bootstrap script:
 
 1. Checks Xcode Command Line Tools and prompts for installation if needed.
-2. Installs Homebrew when missing and runs the Brewfile.
-3. Initializes and applies the dotfiles, creates an empty local secrets file if needed, and creates the development workspace.
+2. Installs Homebrew when missing, runs the Brewfile, and verifies the GPG secret key needed to decrypt secrets.
+3. Initializes and applies the dotfiles, including the decrypted `~/.config/zsh/.secret`, and creates the development workspace.
 4. Sets global Git identity, ignores, default branch, and HTTP tuning; configures delta and Git LFS when those tools are installed, and enables commit signing only when the signing key is imported. Configures pinentry-mac and restarts gpg-agent.
 5. Sets up Node.js LTS with mise (shims mode) and installs pnpm through Corepack when available, otherwise through npm; installs Bun and uv when missing.
 6. Attempts to install amp, opencode, pi, Claude Code, Gemini CLI, and Codex from their official installers, not Homebrew. These agent installation failures are treated as optional; check the output rather than assuming every CLI was installed.
@@ -55,7 +55,7 @@ chezmoi maps `dot_` to a leading dot, strips `executable_` while setting executa
 | `dot_gitignore_global` | `~/.gitignore_global` |
 | `Brewfile`, `bootstrap.sh`, `t3/`, `tests/` | Repository-side installation, T3 Code settings snapshot and sync script, and validation files, not deployed to HOME |
 
-[.chezmoiignore](.chezmoiignore) also excludes the root READMEs, local secrets, local Zsh overrides, project memory, Git-agent metadata, and the repository-only `t3/` directory from deployment.
+[.chezmoiignore](.chezmoiignore) also excludes the root READMEs, local Zsh overrides, project memory, Git-agent metadata, and the repository-only `t3/` directory from deployment. The local secrets file is deployed from an encrypted source; see [Local configuration and secrets](#local-configuration-and-secrets).
 
 ## Zsh
 
@@ -128,15 +128,26 @@ brew install jq
 
 ## Local configuration and secrets
 
-Keep credentials in the unmanaged `~/.config/zsh/.secret`, not provider TOML or version-controlled files. Create it without overwriting an existing file:
+Keep credentials in `~/.config/zsh/.secret`, not in provider TOML or plaintext version-controlled files. The file is stored in this repository as a GPG-encrypted source (`dot_config/zsh/encrypted_private_dot_secret.asc`) and decrypted by chezmoi on apply. Only the GPG recipient is public; all values stay encrypted in git.
+
+Chezmoi's encryption settings live in `.chezmoi.toml.tmpl` at the repository root. It selects GPG encryption with recipient `A38569A09EC38E02`. Every machine needs that secret key in its GPG keyring before running `chezmoi apply`.
+
+To update credentials on the source machine:
 
 ```bash
-mkdir -p "$HOME/.config/zsh"
-touch "$HOME/.config/zsh/.secret"
-chmod 600 "$HOME/.config/zsh/.secret"
+"$EDITOR" "$HOME/.config/zsh/.secret"
+chezmoi re-add --encrypt "$HOME/.config/zsh/.secret"
+chezmoi source-path   # commit and push the generated .asc file
 ```
 
-Enter exported credentials with your editor. Put final machine-specific overrides in `~/.zshrc.local`. Existing `~/.local/bin/env` and `~/.config/event-sync/env.sh` are sourced before modules; those files are optional and not provided here.
+On another machine, pull the repository and apply as usual; the decrypted file is written with mode 600:
+
+```bash
+git -C "$(chezmoi source-path)" pull --ff-only
+chezmoi apply
+```
+
+Put final machine-specific overrides in `~/.zshrc.local`. Existing `~/.local/bin/env` and `~/.config/event-sync/env.sh` are sourced before modules; those files are optional and not provided here.
 
 ## T3 Code
 
