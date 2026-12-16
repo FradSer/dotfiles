@@ -44,7 +44,3 @@ Temporary Items
 *.db-wal
 *.db-journal
 .git-agent/config.local.yml
-
-# Managed helper scripts (global gitignore ignores bin/ directories)
-!dot_local/bin/
-!dot_local/bin/executable_chezmoi-secret

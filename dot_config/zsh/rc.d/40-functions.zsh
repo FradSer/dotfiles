@@ -76,3 +76,23 @@ rmdsstore() {
 # Permission helpers
 set644() { find "${1:-.}" -type f -exec chmod 644 {} + }
 set755() { find "${1:-.}" -type d -exec chmod 755 {} + }
+
+# chezmoi-secret: edit ~/.config/zsh/.secret and re-encrypt its source
+chezmoi-secret() {
+  local secret="$HOME/.config/zsh/.secret"
+  local source
+  source="$(chezmoi source-path "$secret")" || return 1
+  if [[ ! -f "$source" ]]; then
+    print -P "%F{red}Encrypted source not found:%f $source"
+    print -P "Run: chezmoi add --encrypt $secret"
+    return 1
+  fi
+  chezmoi edit --apply "$secret" || return 1
+  cat <<'MSG'
+Encrypted secret source updated: dot_config/zsh/encrypted_private_dot_secret.asc
+Next:
+  git -C "$(chezmoi source-path)" add dot_config/zsh/encrypted_private_dot_secret.asc
+  git -C "$(chezmoi source-path)" commit -m "secrets: update encrypted secrets"
+  git -C "$(chezmoi source-path)" push
+MSG
+}

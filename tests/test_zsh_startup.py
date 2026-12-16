@@ -64,6 +64,11 @@ class StartupTests(unittest.TestCase):
                                 text=True, capture_output=True, check=True)
         self.assertIn(".config/zsh/.secret", result.stdout.splitlines())
 
+    def test_chezmoi_secret_helper_is_available(self):
+        result = self.shell(f'source {RC}/40-functions.zsh; functions chezmoi-secret')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("chezmoi edit --apply", result.stdout)
+
     def test_optional_plugins(self):
         result = self.shell(f'source {RC}/00-init.zsh; source {RC}/90-plugins.zsh')
         self.assertEqual(result.stderr, "")

@@ -132,7 +132,7 @@ Keep credentials in `~/.config/zsh/.secret`, not in provider TOML or plaintext v
 
 Chezmoi's encryption settings live in `.chezmoi.toml.tmpl` at the repository root. It selects GPG encryption with recipient `A38569A09EC38E02`. Every machine needs that secret key in its GPG keyring before running `chezmoi apply`.
 
-To update credentials on the source machine, run the managed helper (it edits, then re-adds the encrypted source):
+To update credentials on the source machine, run the managed shell function (it edits, then re-adds the encrypted source):
 
 ```bash
 chezmoi-secret
