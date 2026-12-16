@@ -44,3 +44,6 @@ Temporary Items
 *.db-wal
 *.db-journal
 .git-agent/config.local.yml
+
+# Local session handoff notes
+.memory/
