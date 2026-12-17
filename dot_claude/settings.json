@@ -20,7 +20,7 @@
     "command": "$HOME/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "github@frad-dotclaude": true,
+    "github@frad-dotclaude": false,
     "exa-mcp-server@exa-mcp-server": true,
     "impeccable@impeccable": true,
     "skill-creator@claude-plugins-official": true,
