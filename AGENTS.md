@@ -53,7 +53,7 @@ Loaded in numeric order by `dot_zshrc` from `dot_config/zsh/rc.d/`:
 - Completions live in `dot_config/zsh/completions/` (`_claude`, `_claude-provider`, `_cpf`).
 - Autoloaded functions live in `dot_config/zsh/functions/`; `40-functions.zsh` registers `terminal-tip`, whose body is read on first use.
 - Claude provider management: `dot_config/zsh/executable_claude-provider.py` (Python 3.11+) validates and manages provider definitions in `dot_config/zsh/private_dot_claude-providers.toml` (maps to `~/.config/zsh/.claude-providers.toml`, mode 600).
-- Secrets (API keys and tokens) belong in `~/.config/zsh/.secret`, stored in git only as `dot_config/zsh/encrypted_private_dot_secret.asc` and decrypted by chezmoi. Update it with `chezmoi re-add --encrypt ~/.config/zsh/.secret`.
+- Secrets (API keys and tokens) belong in `~/.config/zsh/.secret`, stored in git only as `dot_config/zsh/encrypted_private_dot_secret.asc` and decrypted by chezmoi. Update it with `chezmoi re-add ~/.config/zsh/.secret`.
 
 ### Key Managed Configs
 

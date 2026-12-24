@@ -206,13 +206,13 @@ class ProviderTests(unittest.TestCase):
         config = ROOT / 'dot_config/zsh/private_dot_claude-providers.toml'
         providers = provider.load(config)
         expected = {
-            'cliproxyapi-glm': ('http://10.10.0.195:3425', 'bailian/ZHIPU/GLM-5.3-Flash[1m]',
+            'cliproxyapi-glm': ('http://10.10.0.1:3425', 'bailian/ZHIPU/GLM-5.3-Flash[1m]',
                                 'bailian/ZHIPU/GLM-5.3[1m]'),
-            'cliproxyapi-glm-fast': ('http://10.10.0.195:3425', 'bailian/ZHIPU/GLM-5.3-Flash[1m]',
+            'cliproxyapi-glm-fast': ('http://10.10.0.1:3425', 'bailian/ZHIPU/GLM-5.3-Flash[1m]',
                                      'bailian/ZHIPU/GLM-5.3-Flash[1m]'),
-            'cliproxyapi-minimax': ('http://10.10.0.195:3425', 'bailian/MiniMax/MiniMax-M3.1-Flash[1m]',
+            'cliproxyapi-minimax': ('http://10.10.0.1:3425', 'bailian/MiniMax/MiniMax-M3.1-Flash[1m]',
                                     'bailian/MiniMax/MiniMax-M3.1-Flash[1m]'),
-            'cliproxyapi-muse-spark': ('http://10.10.0.195:3425', 'bailian/qwen3.8-flash[1m]',
+            'cliproxyapi-muse-spark': ('http://10.10.0.1:3425', 'bailian/qwen3.8-flash[1m]',
                                        'bailian/qwen3.8-flash[1m]'),
         }
         for name, (url, haiku, opus) in expected.items():
@@ -253,7 +253,7 @@ class ProviderTests(unittest.TestCase):
         for name, models in expected.items():
             with self.subTest(provider=name):
                 fields = providers[name]
-                self.assertEqual(fields['url'], 'http://10.10.0.195:3425')
+                self.assertEqual(fields['url'], 'http://10.10.0.1:3425')
                 self.assertEqual(fields['token_var'], 'MAGPIE_API_KEY')
                 self.assertEqual(fields['small_fast_model'], small)
                 for key, value in models.items():
@@ -262,7 +262,7 @@ class ProviderTests(unittest.TestCase):
                               provider.assignments(fields))
         gateway_models = {fields.get(key) for fields in providers.values()
                           for key in ('haiku_model', 'sonnet_model', 'opus_model', 'fable_model')
-                          if fields.get('url') == 'http://10.10.0.195:3425' and fields.get(key)}
+                          if fields.get('url') == 'http://10.10.0.1:3425' and fields.get(key)}
         self.assertGreaterEqual(len(gateway_models), 9)
         for model in gateway_models:
             self.assertFalse(model.startswith(('antigravity/claude-', 'antigravity/gemini-')), model)
@@ -272,7 +272,7 @@ class ProviderTests(unittest.TestCase):
         fields = provider.load(config)['magpie']
         with unittest.mock.patch.dict(os.environ, {'MAGPIE_API_KEY': 'secret'}, clear=True):
             child = provider.environment(fields)
-        self.assertEqual(child['ANTHROPIC_BASE_URL'], 'http://10.10.0.195:3425')
+        self.assertEqual(child['ANTHROPIC_BASE_URL'], 'http://10.10.0.1:3425')
         self.assertEqual(child['ANTHROPIC_DEFAULT_HAIKU_MODEL'], 'group/lite')
         self.assertEqual(child['ANTHROPIC_DEFAULT_SONNET_MODEL'], 'group/flash')
         self.assertEqual(child['ANTHROPIC_DEFAULT_OPUS_MODEL'], 'group/pro')

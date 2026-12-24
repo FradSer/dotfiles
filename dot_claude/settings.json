@@ -9,7 +9,7 @@
       "Read(./.env.local)",
       "Read(./secrets/**)"
     ],
-    "defaultMode": "bypassPermissions"
+    "defaultMode": "auto"
   },
   "model": "sonnet",
   "worktree": {

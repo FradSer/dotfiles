@@ -52,10 +52,10 @@ Feature: Predictable interactive shell startup
     And Homebrew is on PATH exactly once when it is installed
     And loading it twice adds no duplicates
 
-  Scenario: Editor defaults to a terminal editor
+  Scenario: Editor is not set by dotfiles
     Given no inherited editor
     When universal and interactive settings load
-    Then both shells default to a terminal editor
+    Then neither shell sets EDITOR or GIT_EDITOR
     And an inherited editor preference is preserved in both modes
 
   Scenario: The secret editor accepts editor arguments

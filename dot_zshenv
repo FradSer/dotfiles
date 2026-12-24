@@ -1,8 +1,6 @@
 # Shell Environment (ALL shells: interactive, non-interactive, login, scripts)
 # Keep minimal — universal variables and the PATH entries every shell needs. No output.
 
-# EDITOR: every shell defaults to a terminal editor unless one is inherited.
-export EDITOR="${EDITOR:-vim}"
 export LANG="${LANG:-en_US.UTF-8}"
 export COLORTERM="truecolor"
 

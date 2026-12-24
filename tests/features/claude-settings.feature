@@ -4,10 +4,10 @@ Feature: Claude settings have one authoritative source
     When the managed source is compared with the deployed files
     Then settings, global rules, and agent rules match the deployed versions
 
-  Scenario: Bypass permissions is the default mode
+  Scenario: Auto mode is the default mode
     Given Claude permission settings in the managed source and deployed configuration
     When settings are loaded
-    Then both use bypassPermissions so no startup permission flag is required
+    Then both use auto as the default permission mode
 
   Scenario: Effort level has no settings override
     Given the managed and deployed settings

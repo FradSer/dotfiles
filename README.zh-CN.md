@@ -80,7 +80,7 @@ chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并�
 ### 命令与快捷键
 
 - `reload` 替换当前 shell，并保留登录模式；不会保留 shell 本地状态或任务记录。不要反复 source `.zshrc`。
-- `esecret` 打开本机 secrets 文件。未继承其他设置时，`EDITOR` 在所有 shell 中默认为 `vim`；dotfiles 不覆盖 `GIT_EDITOR`。
+- `esecret` 打开本机 secrets 文件（未设置 `EDITOR` 时退回 `vi`）。dotfiles 不设置或覆盖 `EDITOR`、`GIT_EDITOR`。
 - Ctrl-R 搜索历史；Ctrl-T 选择文件；Alt-C 通过 fzf 选择目录。
 - Esc-Esc 切换 sudo 前缀；Ctrl-O 复制命令缓冲区，为空时复制时间戳；Ctrl-X Ctrl-E 使用 Zsh 标准命令行编辑器。
 - `fif` 搜索文件内容。`fgb` 切换本地分支；选择远程分支时，以 detached HEAD 模式检出准确的远程引用。
@@ -89,7 +89,7 @@ chezmoi 将 `dot_` 映射为文件名前的点，移除 `executable_` 前缀并�
 
 ## AI 包装函数与 provider
 
-Claude 默认通过 Python 工具使用 `magpie` provider 和 `--dangerously-skip-permissions`。显式传入 `--NAME`、`--provider NAME`、`--yolo` 或 `--dangerously-skip-permissions` 时仍保持绕过权限；指定的 provider 会替换 `magpie`。托管 Claude 设置的 `defaultMode` 也设为 `bypassPermissions`；应用前请检查 [dot_claude/settings.json](dot_claude/settings.json)。
+Claude 默认通过 Python 工具使用 `magpie` provider 和 `--dangerously-skip-permissions`。显式传入 `--NAME`、`--provider NAME`、`--yolo` 或 `--dangerously-skip-permissions` 时仍保持绕过权限；指定的 provider 会替换 `magpie`。托管 Claude 设置的 `defaultMode` 设为 `auto`；应用前请检查 [dot_claude/settings.json](dot_claude/settings.json)。
 
 Codex、Gemini 和 Qwen 只识别第一个参数位置的 `--yolo`。Claude 只在命令开头解析包装选项：`--yolo`、`--dangerously-skip-permissions` 和一个 `--provider NAME` 可按任意顺序排列；`--NAME` provider 简写只识别第一个参数位置，或紧跟在开头的绕过参数之后。遇到第一个原生参数后停止解析包装选项，因此 `claude --system-prompt --yolo` 会原样传递提示词值，`claude -- --provider test` 会原样传递两个参数。显式绕过参数不会重复添加。
 
@@ -145,7 +145,7 @@ git -C "$(chezmoi source-path)" push
 
 ```bash
 "$EDITOR" "$HOME/.config/zsh/.secret"
-chezmoi re-add --encrypt "$HOME/.config/zsh/.secret"
+chezmoi re-add "$HOME/.config/zsh/.secret"
 ```
 
 在其他机器上拉取仓库后照常应用，解密文件会以 600 权限写入：

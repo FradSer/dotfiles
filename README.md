@@ -80,7 +80,7 @@ Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file;
 ### Commands and keys
 
 - `reload` replaces the shell while preserving login mode. It does not retain shell-local state or job bookkeeping; avoid repeatedly sourcing `.zshrc`.
-- `esecret` opens the local secrets file. `EDITOR` defaults to `vim` in every shell unless inherited; the dotfiles do not override `GIT_EDITOR`.
+- `esecret` opens the local secrets file (falling back to `vi` if `EDITOR` is unset). The dotfiles do not set or override `EDITOR` or `GIT_EDITOR`.
 - Ctrl-R searches history; Ctrl-T selects files; Alt-C selects directories through fzf.
 - Esc-Esc toggles the sudo prefix; Ctrl-O copies the command buffer, or a timestamp when empty; Ctrl-X Ctrl-E uses Zsh's standard command-line editor.
 - `fif` searches file contents. `fgb` switches local branches; a remote selection checks out the exact remote ref in detached HEAD mode.
@@ -89,7 +89,7 @@ Missing optional plugins are skipped. Bun owns the generated `~/.bun/_bun` file;
 
 ## AI wrappers and providers
 
-Claude runs through the Python helper with the `magpie` provider and `--dangerously-skip-permissions` by default. Explicit `--NAME`, `--provider NAME`, `--yolo`, or `--dangerously-skip-permissions` keeps the same bypass; any named provider replaces `magpie`. Claude's managed settings also set `defaultMode` to `bypassPermissions`; review [dot_claude/settings.json](dot_claude/settings.json) before applying them.
+Claude runs through the Python helper with the `magpie` provider and `--dangerously-skip-permissions` by default. Explicit `--NAME`, `--provider NAME`, `--yolo`, or `--dangerously-skip-permissions` keeps the same bypass; any named provider replaces `magpie`. Claude's managed settings set `defaultMode` to `auto`; review [dot_claude/settings.json](dot_claude/settings.json) before applying them.
 
 Codex, Gemini, and Qwen recognize `--yolo` only as the first argument. Claude consumes wrapper options only in a leading prefix: `--yolo`, `--dangerously-skip-permissions`, and one `--provider NAME` in any order, plus the `--NAME` provider shorthand as the first argument or right after a leading bypass flag. The first native argument ends wrapper parsing, so `claude --system-prompt --yolo` passes the literal prompt value and `claude -- --provider test` passes both verbatim. Explicit bypass flags are not duplicated.
 
@@ -145,7 +145,7 @@ Equivalent manual flow:
 
 ```bash
 "$EDITOR" "$HOME/.config/zsh/.secret"
-chezmoi re-add --encrypt "$HOME/.config/zsh/.secret"
+chezmoi re-add "$HOME/.config/zsh/.secret"
 ```
 
 On another machine, pull the repository and apply as usual; the decrypted file is written with mode 600:

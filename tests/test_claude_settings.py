@@ -19,11 +19,11 @@ class ClaudeSettingsTests(unittest.TestCase):
                 if source.read_bytes() != target.read_bytes():
                     self.skipTest(f'{target} has local guideline edits; chezmoi apply owns reconciliation')
 
-    def test_deployed_settings_use_bypass_permissions(self):
+    def test_deployed_settings_use_auto_mode(self):
         for path in (ROOT / 'dot_claude/settings.json', DEPLOYED / 'settings.json'):
             with self.subTest(path=path):
                 settings = json.loads(path.read_text())
-                self.assertEqual(settings['permissions']['defaultMode'], 'bypassPermissions')
+                self.assertEqual(settings['permissions']['defaultMode'], 'auto')
 
     def test_project_rules_are_managed(self):
         result = subprocess.run(['chezmoi', 'managed', '--include=files'],

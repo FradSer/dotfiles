@@ -250,7 +250,7 @@ extra_flags = [
 ]
 
 [provider.cliproxyapi-glm]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
 sonnet_model = "bailian/ZHIPU/GLM-5.3[1m]"
@@ -263,7 +263,7 @@ extra_flags = [
 ]
 
 [provider.cliproxyapi-glm-fast]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
 sonnet_model = "bailian/ZHIPU/GLM-5.3-Flash[1m]"
@@ -289,7 +289,7 @@ extra_flags = [
 ]
 
 [provider.cliproxyapi-minimax]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "bailian/MiniMax/MiniMax-M3.1-Flash[1m]"
 sonnet_model = "bailian/MiniMax/MiniMax-M3.1-Flash[1m]"
@@ -365,7 +365,7 @@ extra_flags = [
 ]
 
 [provider.cliproxyapi-muse-spark]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "bailian/qwen3.8-flash[1m]"
 sonnet_model = "bailian/qwen3.8-flash[1m]"
@@ -378,7 +378,7 @@ extra_flags = [
 ]
 
 [provider.hy4-dev]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "hunyuan-eval/hy4-dev[1m]"
 sonnet_model = "hunyuan-eval/hy4-dev[1m]"
@@ -392,7 +392,7 @@ extra_flags = [
 ]
 
 [provider.magpie-writing]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "codex/gpt-6.1-terra"
 sonnet_model = "codex/gpt-6.1-terra"
@@ -406,7 +406,7 @@ extra_flags = [
 ]
 
 [provider.magpie-fast]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "bailian/qwen-plus[1m]"
 sonnet_model = "bailian/qwen-plus[1m]"
@@ -420,7 +420,7 @@ extra_flags = [
 ]
 
 [provider.magpie-vision]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "bailian/xiaomi/mimo-v2.6-pro-ultraspeed[1m]"
 sonnet_model = "bailian/xiaomi/mimo-v2.6-pro-ultraspeed[1m]"
@@ -434,7 +434,7 @@ extra_flags = [
 ]
 
 [provider.magpie-codex]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "codex/gpt-6-luna[1m]"
 sonnet_model = "codex/gpt-6.1-terra[1m]"
@@ -448,7 +448,7 @@ extra_flags = [
 ]
 
 [provider.magpie]
-url = "http://10.10.0.195:3425"
+url = "http://10.10.0.1:3425"
 token_var = "MAGPIE_API_KEY"
 haiku_model = "group/lite"
 sonnet_model = "group/flash"
