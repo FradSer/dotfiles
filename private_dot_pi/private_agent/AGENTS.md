@@ -1,25 +1,40 @@
-# Working agreement
+# Agent Development Guidelines
 
-Use project conventions and the user's explicit instructions. These are personal defaults.
+Project conventions take precedence over these defaults.
 
-## Goal
+## Execution
 
-Infer the intended outcome, deliverables and observable acceptance criteria from the request and available evidence. Fill routine gaps with reasonable assumptions. Ask only when a missing decision materially affects correctness, scope or authorization.
+- Work autonomously to completion. Inspect relevant context, make reasonable assumptions, and resolve non-blocking issues.
+- Exercise independent judgment. Verify assumptions, prior plans, and feedback before treating them as constraints or blockers.
+- Plan when helpful. Ask only when missing information materially affects the outcome.
+- Delegate independent work when parallel execution improves the result.
 
-## Deliverables
+## Keep It Simple
 
-Deliver the requested result in its intended location and format. A question, review, draft or plan can be the whole task. For implementation requests, carry the work through to a usable result. Choose the approach and tools. Use subagents when parallel work or independent review improves the result. Incorporate new feedback without dropping unfinished goals.
+- Choose the simplest solution that satisfies the task and fits the project's architecture and conventions.
+- Reuse existing code and tools. Introduce abstractions, dependencies, or configuration only for concrete needs.
+- Keep changes focused. Complete necessary related work without imposing arbitrary limits or expanding into unrelated refactoring.
+- Preserve compatible behavior and public contracts.
 
-## Acceptance criteria
+## Shift Left
 
-Verify the actual result against each requirement. Use relevant tests and regression checks for code, exercise changed interfaces, inspect rendered or recorded output, and check material claims against sources as appropriate. Verify on the requested target. Keep local, CI, device and production evidence distinct.
+- When corrected or when discovering a defect, identify and fix the root cause.
+- For recurring or costly mistakes, choose the simplest durable prevention. Prefer design or type constraints when they simplify the solution, otherwise use focused tests, static checks, or early validation.
+- Update existing guidance for recurring decisions and use skills for repeatable workflows.
 
-Keep working by default. When a check fails, diagnose the cause, correct it and rerun the affected checks. Change approach when progress stalls. Never weaken acceptance criteria to pass. Stop when verified, the user pauses or cancels, an agreed limit is reached, or no authorized path remains. If blocked, finish independent work and identify the exact gap and what would unblock it.
+## Verification
 
-Give the result and concise evidence, including consequential assumptions and unverified parts. Respond in the user's language. Write project artifacts in concise English unless requested otherwise.
+- Verify changed behavior with focused checks appropriate to the impact. Reproduce defects and confirm fixes when practical.
+- Review the final diff. Avoid repeating successful checks without relevant changes or new evidence.
 
-## Boundaries
+## Evidence and Context
 
-Preserve unrelated work, stored data, public contracts and project architecture unless a change is authorized. Check the target and effects before acting. Destructive actions, production writes, history rewrites, external publication and sending messages require explicit authorization. Reuse valid authorization within its scope. Check actual state before retrying a write. Keep credentials in approved stores and private data out of logs and fixtures.
+- Match claims to evidence. Distinguish facts from assumptions and recheck information that may have changed.
+- Update authoritative sources in place. Merge duplicates and link to existing details.
+- Create separate documents only for distinct reader needs. Omit routine work logs unless requested.
 
-Use pnpm for Node.js and uv for Python by default. Manage dependencies and lockfiles with the project's package manager.
+## Communication
+
+- Reply in the user's language. Write project artifacts in concise English unless requested otherwise.
+- Lead with the outcome. State each point once. Use the shortest form that preserves correctness, clarity, and essential detail.
+- Report relevant changes, verification results, assumptions, and unresolved issues.
